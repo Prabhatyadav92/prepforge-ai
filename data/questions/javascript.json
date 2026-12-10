@@ -1,0 +1,1449 @@
+[
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "What will be logged to the console?",
+    "codeSnippet": "console.log(a);\nvar a = 5;",
+    "commonMistakes": [
+      "Assuming var is not hoisted and expecting a ReferenceError",
+      "Confusing hoisting with initialization value"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "hoisting",
+      "var",
+      "initialization"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "5"
+      },
+      {
+        "key": "B",
+        "text": "undefined"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Variable declarations using var are hoisted and initialized with undefined before code execution, so console.log prints undefined.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "Select all statements that are true about let declarations.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Thinking let behaves like var and is initialized with undefined",
+      "Assuming let is function‑scoped"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "let",
+      "hoisting",
+      "TDZ",
+      "block-scope"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "They are hoisted to the top of their block"
+      },
+      {
+        "key": "B",
+        "text": "They are initialized with undefined"
+      },
+      {
+        "key": "C",
+        "text": "Accessing them before declaration throws a ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "They are block‑scoped"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "let is hoisted but not initialized; accessing before the declaration triggers the Temporal Dead Zone, resulting in a ReferenceError. They are block‑scoped.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "What is the output of the following code?",
+    "codeSnippet": "foo();\nfunction foo(){\n  console.log(bar);\n  var bar = 10;\n}",
+    "commonMistakes": [
+      "Confusing function expression hoisting with function declaration",
+      "Assuming var is not hoisted"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "function-declaration",
+      "var",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "10"
+      },
+      {
+        "key": "B",
+        "text": "undefined"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Function declarations are hoisted entirely, but variable declarations (var) are hoisted with an initial value of undefined. Hence, bar is undefined at the time of console.log.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Which of the following are true about the Temporal Dead Zone (TDZ)?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Believing var is affected by TDZ",
+      "Thinking TDZ ends before the variable’s declaration"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "TDZ",
+      "let",
+      "const",
+      "scope"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "It applies to let and const variables"
+      },
+      {
+        "key": "B",
+        "text": "It applies to var variables"
+      },
+      {
+        "key": "C",
+        "text": "It starts after the variable’s declaration and ends at the end of its scope"
+      },
+      {
+        "key": "D",
+        "text": "Accessing a variable in the TDZ throws a ReferenceError"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "TDZ exists for let and const between the start of their scope and their declaration. Accessing them during this period throws a ReferenceError. var is not subject to TDZ.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "What will the following IIFE log?",
+    "codeSnippet": "(function(){\n  console.log(x);\n  var x = 20;\n})();",
+    "commonMistakes": [
+      "Assuming the IIFE creates a new lexical environment that prevents hoisting",
+      "Confusing IIFE with arrow function scope"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "IIFE",
+      "hoisting",
+      "var"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "20"
+      },
+      {
+        "key": "B",
+        "text": "undefined"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "Inside the IIFE, the var declaration is hoisted and initialized to undefined before the console.log executes, so undefined is printed.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Select all statements that correctly describe block‑scoped declarations.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Thinking const behaves like var after hoisting",
+      "Assuming block‑scoped variables are not hoisted"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "let",
+      "const",
+      "block-scope",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "Both let and const are block‑scoped"
+      },
+      {
+        "key": "B",
+        "text": "let can be re‑assigned, const cannot"
+      },
+      {
+        "key": "C",
+        "text": "Both let and const are hoisted to the top of the block"
+      },
+      {
+        "key": "D",
+        "text": "Accessing them before declaration results in undefined"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "let and const are block‑scoped and hoisted, but they are not initialized until their declaration, causing a TDZ. let allows reassignment; const does not. Access before declaration throws ReferenceError, not undefined.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "What does the following code output?",
+    "codeSnippet": "function test(){\n  console.log(a);\n  var a = 1;\n  if(true){\n    var a = 2;\n    console.log(a);\n  }\n  console.log(a);\n}\ntest();",
+    "commonMistakes": [
+      "Assuming var is block‑scoped",
+      "Thinking the inner var creates a new variable"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "var",
+      "function-scope",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "1 2 2"
+      },
+      {
+        "key": "B",
+        "text": "undefined 2 2"
+      },
+      {
+        "key": "C",
+        "text": "undefined undefined undefined"
+      },
+      {
+        "key": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "var is function‑scoped. The first console.log sees a as undefined (hoisted). Inside the if block, var a redeclares the same variable, setting it to 2. Subsequent logs show 2.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Which of the following code snippets will throw a ReferenceError due to TDZ?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Confusing var hoisting with TDZ",
+      "Assuming function parameters are affected by TDZ"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "TDZ",
+      "let",
+      "const",
+      "var"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "console.log(x); let x = 5;"
+      },
+      {
+        "key": "B",
+        "text": "console.log(y); var y = 5;"
+      },
+      {
+        "key": "C",
+        "text": "function f(){ console.log(z); const z = 10; }"
+      },
+      {
+        "key": "D",
+        "text": "{ console.log(w); let w = 2; }"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "let and const are in TDZ until their declaration. Accessing them beforehand throws ReferenceError. var does not cause TDZ.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Consider the code below. What is the final value of count?",
+    "codeSnippet": "var count = 0;\nfunction outer(){\n  var count = 1;\n  function inner(){\n    count++;\n    var count = 2;\n    console.log(count);\n  }\n  inner();\n}\nouter();\nconsole.log(count);",
+    "commonMistakes": [
+      "Assuming inner's count refers to outer's variable",
+      "Forgetting inner's var hoisting"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "var",
+      "hoisting",
+      "scope-chain"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "1"
+      },
+      {
+        "key": "C",
+        "text": "2"
+      },
+      {
+        "key": "D",
+        "text": "3"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Inside inner, var count is hoisted and initialized to undefined, then ++ makes it NaN, but the subsequent assignment sets it to 2 before console.log. The outer global count remains 0.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "What will be logged?",
+    "codeSnippet": "let a = 10;\nif(true){\n  console.log(a);\n  let a = 20;\n}",
+    "commonMistakes": [
+      "Thinking the outer a is accessible before inner declaration",
+      "Assuming let does not create TDZ"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "let",
+      "TDZ",
+      "block-scope"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "10"
+      },
+      {
+        "key": "B",
+        "text": "20"
+      },
+      {
+        "key": "C",
+        "text": "undefined"
+      },
+      {
+        "key": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "The inner let a creates a TDZ. Accessing it before its declaration results in ReferenceError.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Identify all statements that correctly describe function expression hoisting behavior.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Treating function expressions like declarations",
+      "Assuming they are callable before definition"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "function-expression",
+      "hoisting",
+      "var"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "Function expressions are hoisted with their variable declarations"
+      },
+      {
+        "key": "B",
+        "text": "The entire function expression is hoisted and callable before its definition"
+      },
+      {
+        "key": "C",
+        "text": "Only the variable name is hoisted, initialized as undefined"
+      },
+      {
+        "key": "D",
+        "text": "Using the function expression before its definition throws a TypeError"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Function expressions behave like variables: the variable name is hoisted and initialized to undefined. Attempting to call it before assignment results in a TypeError because undefined is not a function.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Which of the following patterns correctly avoid accidental global variable creation?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Believing var at top level is always safe",
+      "Forgetting to enable strict mode"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "global",
+      "strict-mode",
+      "IIFE",
+      "var"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "Using strict mode"
+      },
+      {
+        "key": "B",
+        "text": "Declaring variables with var inside functions"
+      },
+      {
+        "key": "C",
+        "text": "Assigning to undeclared identifiers"
+      },
+      {
+        "key": "D",
+        "text": "Wrapping code in an IIFE"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "Strict mode disallows implicit globals. Declaring with var inside a function limits scope. An IIFE creates its own function scope, preventing globals. Assigning to undeclared identifiers creates globals in non‑strict mode.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "Which value is logged when the following code runs?",
+    "codeSnippet": "function test(){var x = 5; console.log(x);}\ntest();",
+    "commonMistakes": [
+      "Assuming var is block‑scoped and thus not accessible inside the function."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "var",
+      "function-scope",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "5"
+      },
+      {
+        "key": "B",
+        "text": "undefined"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Variable declarations using var are hoisted to the top of their function scope and initialized with undefined, but the assignment happens before the console.log, so 5 is printed.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "Select all statements that correctly describe the behavior of let declarations.",
+    "codeSnippet": "let a = 1;\nif(true){\n  let a = 2;\n  console.log(a);\n}\nconsole.log(a);",
+    "commonMistakes": [
+      "Thinking the inner let modifies the outer variable."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "let",
+      "block-scope",
+      "TDZ"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "The inner let shadows the outer let within its block."
+      },
+      {
+        "key": "B",
+        "text": "Both console.log statements output 2."
+      },
+      {
+        "key": "C",
+        "text": "The outer variable remains unchanged by the inner block."
+      },
+      {
+        "key": "D",
+        "text": "let variables are hoisted but not initialized until their declaration is evaluated."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "let is block‑scoped; the inner declaration creates a new binding that shadows the outer one only inside the block. The outer a stays 1. let is hoisted to the top of its block but remains uninitialized (TDZ) until the line where it is declared.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "What will be the output of the following snippet?",
+    "codeSnippet": "console.log(foo);\nvar foo = 'bar';",
+    "commonMistakes": [
+      "Assuming the assignment happens before the console.log due to hoisting."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "var",
+      "hoisting",
+      "initialization"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "undefined"
+      },
+      {
+        "key": "B",
+        "text": "'bar'"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "Variable declarations with var are hoisted and initialized with undefined before any code runs, so the first console.log prints undefined.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Which of the following code fragments will throw a ReferenceError because of the Temporal Dead Zone?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Confusing var hoisting with let/const TDZ behavior."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "TDZ",
+      "let",
+      "const",
+      "ReferenceError"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "console.log(x); let x = 10;"
+      },
+      {
+        "key": "B",
+        "text": "function f(){ console.log(y); var y = 5; }"
+      },
+      {
+        "key": "C",
+        "text": "{ const z = 3; console.log(z); }"
+      },
+      {
+        "key": "D",
+        "text": "if(true){ console.log(a); let a = 2; }"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "Accessing a let/const variable before its declaration (within the same block) triggers a TDZ ReferenceError. Options B and C are safe because var is hoisted and const is accessed after initialization.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Consider the code below. What is the final value of count after invoking outer()?",
+    "codeSnippet": "function outer(){\n  var count = 0;\n  function inner(){\n    count++;\n  }\n  inner();\n  return count;\n}\nvar result = outer();",
+    "commonMistakes": [
+      "Assuming count is reset after inner() due to function re‑execution."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "closure",
+      "scope-chain",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "0"
+      },
+      {
+        "key": "B",
+        "text": "1"
+      },
+      {
+        "key": "C",
+        "text": "undefined"
+      },
+      {
+        "key": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "inner() closes over the variable count defined in outer's scope and increments it before outer returns it, so result is 1.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Identify all statements that are true about function declarations inside blocks in non‑strict mode.",
+    "codeSnippet": "if (true) {\n  function foo() { return 1; }\n}\nconsole.log(typeof foo);",
+    "commonMistakes": [
+      "Assuming block‑scoped behavior like let/const for function declarations inside blocks."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "function-declaration",
+      "block",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "The function foo is hoisted to the enclosing function or global scope."
+      },
+      {
+        "key": "B",
+        "text": "foo is block‑scoped and not accessible outside the if block."
+      },
+      {
+        "key": "C",
+        "text": "In non‑strict mode, many engines treat the declaration as if it were var‑hoisted."
+      },
+      {
+        "key": "D",
+        "text": "Accessing foo before the if block would cause a ReferenceError."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Historically, function declarations inside blocks are treated as var‑hoisted in non‑strict mode, making them accessible outside the block. However, the spec leaves this behavior implementation‑dependent.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "What does the following code log?",
+    "codeSnippet": "var a = 1;\nfunction f(){\n  console.log(a);\n  var a = 2;\n}\nf();",
+    "commonMistakes": [
+      "Thinking the outer a (value 1) is accessed before the inner var a is declared."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "var",
+      "function-scope",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "undefined"
+      },
+      {
+        "key": "D",
+        "text": "ReferenceError"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "Inside f, the var a declaration is hoisted and initialized to undefined before the console.log, so undefined is printed.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Which snippets correctly demonstrate that const variables cannot be re‑assigned?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Assuming const makes the entire object immutable."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "const",
+      "assignment",
+      "immutability"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "const x = 5; x = 6;"
+      },
+      {
+        "key": "B",
+        "text": "const y = {a:1}; y.a = 2;"
+      },
+      {
+        "key": "C",
+        "text": "const z = [1,2]; z = [3,4];"
+      },
+      {
+        "key": "D",
+        "text": "const w = 10; console.log(w);"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "Attempting to reassign a const variable (A and C) throws a TypeError. Mutating properties of an object or array declared with const (B) is allowed.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Given the code, what is the output of the second console.log?",
+    "codeSnippet": "console.log(typeof bar);\nlet bar = function(){ return 'hi'; };\nconsole.log(typeof bar);",
+    "commonMistakes": [
+      "Treating let as var‑hoisted with undefined initialization."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "let",
+      "TDZ",
+      "typeof"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "'function' then 'function'"
+      },
+      {
+        "key": "B",
+        "text": "'undefined' then 'function'"
+      },
+      {
+        "key": "C",
+        "text": "'undefined' then 'object'"
+      },
+      {
+        "key": "D",
+        "text": "ReferenceError then 'function'"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "Accessing bar before its let declaration triggers a TDZ ReferenceError; the script stops before the second log, but conceptually the second would be 'function'.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Select all outcomes that are true for the following code block:",
+    "codeSnippet": "for(var i=0;i<3;i++){\n  setTimeout(()=> console.log(i),0);\n}",
+    "commonMistakes": [
+      "Assuming each iteration captures a fresh i value like let would."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "var",
+      "closure",
+      "event-loop"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "It logs 0,1,2"
+      },
+      {
+        "key": "B",
+        "text": "It logs 3,3,3"
+      },
+      {
+        "key": "C",
+        "text": "It logs 0,0,0"
+      },
+      {
+        "key": "D",
+        "text": "It logs 1,2,3"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "var i is function‑scoped; after the loop finishes i equals 3, and all callbacks reference the same i, so they each log 3.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "What will be the result of executing the following code?",
+    "codeSnippet": "(() => { console.log(a); var a = 10; })();",
+    "commonMistakes": [
+      "Confusing arrow function scope with block scope."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "IIFE",
+      "var",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "10"
+      },
+      {
+        "key": "B",
+        "text": "undefined"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "The var a declaration is hoisted inside the IIFE and initialized to undefined before the console.log, so undefined is printed.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Which of the following are valid ways to avoid accidental creation of global variables?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Thinking that assigning to window is a safety net."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "global",
+      "strict-mode",
+      "IIFE"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "Always use 'use strict' mode."
+      },
+      {
+        "key": "B",
+        "text": "Declare variables with var, let, or const before using them."
+      },
+      {
+        "key": "C",
+        "text": "Assign to window.myVar explicitly."
+      },
+      {
+        "key": "D",
+        "text": "Wrap code in an IIFE."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "Strict mode disallows implicit globals, explicit declarations prevent them, and an IIFE creates its own scope. Directly assigning to window creates a global intentionally, not a safeguard.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "What does the following snippet output?",
+    "codeSnippet": "function outer(){\n  console.log(inner);\n  var inner = function(){ return 'inner'; };\n}\nouter();",
+    "commonMistakes": [
+      "Assuming function expressions are hoisted like function declarations."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "function-expression",
+      "var",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "single",
+    "options": [
+      {
+        "key": "A",
+        "text": "[Function]"
+      },
+      {
+        "key": "B",
+        "text": "undefined"
+      },
+      {
+        "key": "C",
+        "text": "ReferenceError"
+      },
+      {
+        "key": "D",
+        "text": "null"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "The variable inner is hoisted and initialized to undefined before the console.log, so undefined is printed. The function expression is assigned later.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "MCQ",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Identify all statements that are true about block‑scoped function declarations in ES6 modules.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Treating them as regular function declarations that are fully hoisted."
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "ES6",
+      "module",
+      "function-declaration"
+    ],
+    "isPublished": true,
+    "questionFormat": "multiple",
+    "options": [
+      {
+        "key": "A",
+        "text": "They are hoisted to the top of their block."
+      },
+      {
+        "key": "B",
+        "text": "They are not hoisted at all."
+      },
+      {
+        "key": "C",
+        "text": "They behave like let declarations regarding the TDZ."
+      },
+      {
+        "key": "D",
+        "text": "They are accessible before their definition within the same block."
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "In ES6 modules, block‑scoped function declarations are hoisted to the top of their block and are in a TDZ until evaluated, similar to let. They are accessible after the declaration, not before.",
+    "sampleAnswer": "",
+    "keyPoints": []
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "Explain how variable hoisting works for var, let, and const. Include examples.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Assuming let/const are hoisted like var and get undefined",
+      "Confusing block scope with function scope for var"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "hoisting",
+      "var",
+      "let",
+      "const"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "Variable hoisting moves the declaration part of a variable to the top of its scope. With var, the declaration is hoisted and initialized to undefined, so the variable can be accessed before its assignment (it yields undefined). Example: console.log(a); var a = 5; // logs undefined. With let and const, the declarations are hoisted but not initialized; they remain in the Temporal Dead Zone until the line where they are declared is executed. Accessing them earlier throws a ReferenceError. Example: console.log(b); let b = 3; // ReferenceError. const behaves the same as let regarding hoisting, but the variable must be initialized at its declaration. If not, a SyntaxError occurs. Example: const c; // SyntaxError. The key difference is that var is function‑scoped, while let and const are block‑scoped.",
+    "keyPoints": [
+      "var is function‑scoped and initialized to undefined",
+      "let/const are block‑scoped and uninitialized until declaration",
+      "Accessing let/const before declaration throws ReferenceError (TDZ)"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Describe the Temporal Dead Zone (TDZ) and its impact on code execution.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Thinking TDZ only applies to let inside functions",
+      "Assuming the variable is undefined during TDZ"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "TDZ",
+      "let",
+      "const",
+      "runtime-error"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "The Temporal Dead Zone is the period between entering a block where a let/const variable is in scope and the point where its declaration is evaluated. During the TDZ the variable exists but is not initialized, so any attempt to read it results in a ReferenceError. This prevents accidental use of variables before they are defined and helps catch bugs. Example: { console.log(x); let x = 10; } // ReferenceError because x is in TDZ. The TDZ also applies to const and class declarations. It does not affect var, which is initialized to undefined during hoisting. Understanding TDZ is essential for correct ordering of statements and for avoiding subtle runtime errors.",
+    "keyPoints": [
+      "TDZ occurs from block entry until declaration is evaluated",
+      "Affects let, const, and class declarations",
+      "Accessing a variable in TDZ throws ReferenceError"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "How does JavaScript handle function declaration hoisting inside blocks in strict mode versus non‑strict mode? Provide code examples to illustrate differences.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Assuming block‑level functions are always globally accessible",
+      "Neglecting the effect of strict mode on function hoisting"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "function-declaration",
+      "strict-mode",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "In non‑strict mode, many browsers treat function declarations inside blocks as if they were var‑hoisted to the enclosing function or global scope. Example (non‑strict): if (true) { function foo(){return 1;} } console.log(typeof foo); // \"function\" in most engines. In strict mode (or ES6 modules), the specification defines block‑scoped function declarations. They are hoisted to the top of the block, not the surrounding function, and they are subject to the TDZ. Example (strict): 'use strict'; if (true) { function bar(){return 2;} } console.log(typeof bar); // ReferenceError: bar is not defined. The function is only available inside the block after its definition. This change improves predictability and aligns function declarations with let/const semantics. Developers should avoid relying on block‑level function hoisting and instead use function expressions or declare functions at the top level.",
+    "keyPoints": [
+      "Non‑strict mode often hoists block functions to outer scope (implementation‑dependent)",
+      "Strict mode treats them as block‑scoped, similar to let/const",
+      "Accessing them before declaration in strict mode throws ReferenceError"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "What are the differences between function declarations and function expressions regarding hoisting?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Assuming all functions are hoisted regardless of how they are defined"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "function-declaration",
+      "function-expression",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "Function declarations are fully hoisted: both their name and body are moved to the top of the enclosing scope, allowing them to be called before the line where they appear in the source code. Example: foo(); function foo(){return 'hi';} // works. Function expressions, on the other hand, are treated like variable assignments. If declared with var, the variable name is hoisted and initialized to undefined, so calling it before the assignment results in a TypeError (undefined is not a function). Example: bar(); var bar = function(){return 'hi';}; // TypeError. If declared with let or const, the variable is in TDZ and accessing it before the declaration throws a ReferenceError. Therefore, only function declarations benefit from full hoisting; function expressions do not, and they respect the hoisting rules of the variable they are assigned to.",
+    "keyPoints": [
+      "Function declarations are hoisted with their implementation",
+      "Function expressions follow variable hoisting rules",
+      "Calling a function expression before assignment leads to TypeError or ReferenceError"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "Explain how closures interact with variable hoisting, using an example where a loop creates functions that capture a variable.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Assuming each iteration automatically creates a new variable when using var"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "closure",
+      "var",
+      "let",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "Closures capture variables by reference, not by value. When combined with hoisting, this can produce unexpected results. Example: var funcs = []; for (var i = 0; i < 3; i++) { funcs.push(function(){ return i; }); } console.log(funcs[0]()); // 3, not 0. Here, var i is hoisted to function scope and shared across all iterations. Each closure references the same i, which after the loop ends equals 3. To capture the intended value, we can create a new scope per iteration using let (block‑scoped) or an IIFE: for (let j = 0; j < 3; j++) { funcs.push(() => j); } // now funcs[0]() returns 0. The interaction shows that hoisted var creates a single binding that closures share, while block‑scoped let creates a fresh binding per iteration.",
+    "keyPoints": [
+      "Closures capture variables, not snapshots of values",
+      "var creates a single hoisted binding shared across closures",
+      "let creates a new binding per iteration, avoiding the common pitfall"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Easy",
+    "prompt": "Why is it recommended to use let or const instead of var in modern JavaScript code?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Thinking let/const are just syntactic sugar over var"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "let",
+      "const",
+      "best-practice",
+      "scope"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "let and const provide block scope, preventing variables from leaking outside the intended block, which reduces bugs related to accidental global or function‑scope pollution. They also eliminate the confusing undefined initialization that var exhibits due to hoisting. const adds immutability for the binding, making intent clearer and helping catch reassignment errors. Together, they make code more predictable, easier to reason about, and align with the ES6 module system and strict mode best practices.",
+    "keyPoints": [
+      "Block scope prevents accidental leaks",
+      "TDZ catches usage before declaration",
+      "const signals intent not to reassign"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "Demonstrate how an IIFE can be used to create a private scope and avoid variable hoisting issues.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Forgetting the extra parentheses, causing the function not to execute immediately"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "IIFE",
+      "scope",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "An Immediately Invoked Function Expression (IIFE) creates a new function scope that runs instantly, isolating its variables from the outer scope. Example:\n(function(){\n  var secret = 'hidden';\n  console.log(secret); // 'hidden'\n})();\nconsole.log(typeof secret); // undefined\nBecause var is function‑scoped, the secret variable does not pollute the global namespace. The IIFE also ensures that any var declarations inside are hoisted only within the IIFE, avoiding unintended interactions with other code.",
+    "keyPoints": [
+      "IIFE creates a private function scope",
+      "Variables declared with var inside an IIFE do not become global",
+      "Useful for module pattern before ES6 modules"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Hard",
+    "prompt": "How does JavaScript's engine treat the hoisting of class declarations? Include what happens when you try to instantiate a class before its declaration.",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Assuming classes behave like function declarations and can be called before definition"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "class",
+      "hoisting",
+      "TDZ"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "Class declarations are hoisted, but like let/const they remain uninitialized and are in a TDZ until the class definition is evaluated. Attempting to use the class before its declaration results in a ReferenceError. Example:\nnew MyClass(); // ReferenceError\nclass MyClass { constructor(){ this.x = 1; } }\nAfter the declaration, the class can be instantiated normally. This behavior prevents accidental use of classes before they are defined and aligns class semantics with block‑scoped declarations.",
+    "keyPoints": [
+      "Class declarations are hoisted but not initialized",
+      "They are in TDZ until the class keyword is evaluated",
+      "Using a class before its declaration throws ReferenceError"
+    ],
+    "explanation": ""
+  },
+  {
+    "type": "Interview",
+    "subjectSlug": "javascript",
+    "topicSlug": "js-scope-hoisting",
+    "difficulty": "Medium",
+    "prompt": "What is the effect of using 'use strict' on variable hoisting and global variable creation?",
+    "codeSnippet": "",
+    "commonMistakes": [
+      "Believing strict mode changes how var is hoisted"
+    ],
+    "tags": [
+      "javascript",
+      "llm-generated",
+      "strict-mode",
+      "global",
+      "hoisting"
+    ],
+    "isPublished": true,
+    "questionFormat": "open",
+    "options": [],
+    "correctAnswers": [],
+    "sampleAnswer": "In strict mode, implicit global variable creation is prohibited. Assigning a value to an undeclared identifier throws a ReferenceError instead of silently creating a property on the global object. Hoisting behavior for var, let, and const remains the same, but strict mode also disallows duplicate parameter names and changes some silent errors into exceptions, making debugging easier.",
+    "keyPoints": [
+      "Assignments to undeclared variables throw ReferenceError",
+      "Hoisting rules unchanged but errors become explicit"
+    ],
+    "explanation": ""
+  }
+]

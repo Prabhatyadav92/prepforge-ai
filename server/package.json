@@ -1,0 +1,36 @@
+{
+  "name": "prepforge-ai-server",
+  "version": "1.0.0",
+  "description": "PrepForge AI backend API server (Express + MongoDB + Socket.io)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed:phase1": "node src/seeds/seedPhase1.js",
+    "seed:phase2": "node src/seeds/seedPhase2.js",
+    "seed:phase3": "node src/seeds/seedPhase3.js",
+    "seed:phase5": "node src/seeds/seedPhase5.js",
+    "seed:dsa": "node src/seeds/seedDsa300.js",
+    "seed:cases": "node src/seeds/seedMoreTestCases.js",
+    "seed:qa": "node src/seeds/seedComprehensiveQA.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.10.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

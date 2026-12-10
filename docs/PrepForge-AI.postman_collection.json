@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "PrepForge AI API v1",
+    "_postman_id": "prepforge-ai-v1-collection",
+    "description": "Complete REST API collection for PrepForge AI (Auth, Dashboard, Learning, Quizzes, AI Mock Interviewer, Coding Lab, and Admin Console).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fullName\":\"Riya Verma\",\"email\":\"riya@college.edu\",\"password\":\"Pass@1234\",\"collegeName\":\"NIT\",\"graduationYear\":2026,\"targetRole\":\"MERN Stack Developer\",\"experienceLevel\":\"Student\"}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"student@prepforge.ai\",\"password\":\"Student@1234\"}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Profile",
+      "item": [
+        {
+          "name": "Dashboard Overview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/overview",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/profile",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"targetRole\":\"MERN Stack Developer\",\"skills\":[\"JavaScript\",\"React\",\"Node.js\",\"MongoDB\"]}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Learning Modules",
+      "item": [
+        {
+          "name": "List Subjects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/subjects",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "List Topics by Subject",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/subjects/javascript/topics",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Topic Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/topics/js-scope-hoisting?subject=javascript",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quizzes & Placement Mocks",
+      "item": [
+        {
+          "name": "Quiz Metadata",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/quizzes/meta",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Generate Quiz",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/quizzes/generate",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"mode\":\"placement-mock\",\"scope\":\"random\",\"questionCount\":20,\"difficulty\":\"All\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Mock Interviewer",
+      "item": [
+        {
+          "name": "Start Interview Session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/interviews/sessions",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"category\":\"Full-Stack MERN\",\"difficulty\":\"Medium\",\"durationMinutes\":15}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coding Lab",
+      "item": [
+        {
+          "name": "List Coding Problems",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/coding/problems?page=1&limit=25",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Run Sample Code",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/coding/problems/two-sum/run",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"language\":\"javascript\",\"code\":\"function twoSum(nums, target) { return [0, 1]; }\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Console",
+      "item": [
+        {
+          "name": "Platform Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/stats",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/users",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}

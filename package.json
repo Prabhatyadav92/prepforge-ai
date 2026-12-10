@@ -1,0 +1,11 @@
+{
+  "name": "prepforge-ai-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:questions": "node scripts/generateQuestions.js",
+    "seed:import": "node scripts/seeder.js --import",
+    "seed:delete": "node scripts/seeder.js --delete"
+  }
+}

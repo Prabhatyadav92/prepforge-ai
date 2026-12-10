@@ -1,0 +1,59 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sandbox-runner:
+    build: ./sandbox-runner
+    restart: unless-stopped
+    environment:
+      SANDBOX_PORT: 5002
+      SANDBOX_HOST: 0.0.0.0
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      MONGO_URI: mongodb://mongo:27017/prepforge_ai
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production_secret_key}
+      JWT_EXPIRES_IN: 7d
+      CLIENT_URL: http://localhost:3000
+      SANDBOX_PROVIDER: piston
+      SANDBOX_API_URL: http://sandbox-runner:5002
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    depends_on:
+      mongo:
+        condition: service_healthy
+      sandbox-runner:
+        condition: service_started
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo_data:
