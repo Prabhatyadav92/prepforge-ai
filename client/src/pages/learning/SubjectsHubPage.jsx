@@ -86,10 +86,10 @@ export default function SubjectsHubPage() {
       {/* Header & Quick Revision Banner */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">
+          <h1 className="text-xl font-bold text-theme-text">
             MERN Stack & CS Fundamentals
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-theme-muted">
             Structured placement modules with examples, code snippets, exercises, common mistakes & inline quizzes.
           </p>
         </div>
@@ -97,16 +97,16 @@ export default function SubjectsHubPage() {
         <div className="flex flex-wrap gap-2 self-start">
           <Link
             to="/learn/qa-bank"
-            className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-brand-blueSoft px-3.5 py-2 text-xs font-medium text-blue-200 transition-colors hover:bg-blue-600/25"
+            className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-brand-blueSoft px-3.5 py-2 text-xs font-medium text-blue-200 transition-colors hover:bg-blue-600/25"
           >
-            <BookOpen className="h-4 w-4 text-blue-400" />
+            <BookOpen className="h-4 w-4 text-brand-secondary" />
             All CS &amp; MERN Q&amp;A Bank
           </Link>
           <Link
             to="/learn/bookmarks"
-            className="inline-flex items-center gap-2 rounded-lg border border-purple-500/30 bg-brand-purpleSoft px-3.5 py-2 text-xs font-medium text-purple-200 transition-colors hover:bg-purple-600/25"
+            className="inline-flex items-center gap-2 rounded-lg border border-brand-secondary/40 bg-brand-purpleSoft px-3.5 py-2 text-xs font-medium text-brand-purple transition-colors hover:bg-purple-600/25"
           >
-            <Bookmark className="h-4 w-4 text-purple-400" />
+            <Bookmark className="h-4 w-4 text-brand-purple" />
             Revision Bookmarks
           </Link>
         </div>
@@ -123,7 +123,7 @@ export default function SubjectsHubPage() {
               className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 category === cat
                   ? 'bg-brand-purple text-white'
-                  : 'border border-slate-800 bg-navy-850 text-slate-400 hover:text-white'
+                  : 'border border-theme-border bg-white text-theme-muted hover:text-theme-text'
               }`}
             >
               {cat}
@@ -132,13 +132,13 @@ export default function SubjectsHubPage() {
         </div>
 
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-theme-muted" />
           <input
             type="search"
             value={query}
             onChange={handleQueryChange}
             placeholder="Search topics, closures, ACID, TCP..."
-            className="w-full rounded-lg border border-slate-800 bg-navy-850 py-2 pl-9 pr-4 text-xs text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+            className="w-full rounded-lg border border-theme-border bg-white py-2 pl-9 pr-4 text-xs text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
           />
         </div>
       </div>
@@ -147,10 +147,10 @@ export default function SubjectsHubPage() {
       {query.trim() && searchResults ? (
         <Card>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-theme-text">
               Search Results for &ldquo;{query.trim()}&rdquo;
             </h2>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-theme-muted">
               {searchResults.topics?.length || 0} topics &bull;{' '}
               {searchResults.questions?.length || 0} questions
             </span>
@@ -162,19 +162,19 @@ export default function SubjectsHubPage() {
                 <Link
                   key={topic._id}
                   to={`/learn/${topic.subject?.slug}/${topic.slug}`}
-                  className="rounded-xl border border-slate-800 bg-navy-900/60 p-4 transition-colors hover:border-purple-500/40"
+                  className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-4 transition-colors hover:border-brand-secondary/40"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Badge tone="blue">{topic.subject?.name}</Badge>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-theme-muted">
                       <Clock className="h-3 w-3" />
                       {topic.estimatedMinutes}m
                     </span>
                   </div>
-                  <h3 className="mt-2 text-sm font-semibold text-white">
+                  <h3 className="mt-2 text-sm font-semibold text-theme-text">
                     {topic.title}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-400">
+                  <p className="mt-1 line-clamp-2 text-xs text-theme-muted">
                     {topic.summary}
                   </p>
                 </Link>
@@ -214,11 +214,11 @@ export default function SubjectsHubPage() {
               <Link
                 key={subject._id}
                 to={`/learn/${subject.slug}`}
-                className="group flex flex-col justify-between rounded-xl border border-slate-800/90 bg-navy-850 p-5 shadow-card transition-colors hover:border-purple-500/45"
+                className="group flex flex-col justify-between rounded-xl border border-theme-border bg-white p-5 shadow-card transition-colors hover:border-brand-secondary/40"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-purpleSoft text-purple-300 ring-1 ring-purple-500/25">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-purpleSoft text-brand-purple ring-1 ring-purple-500/25">
                       <Icon className="h-5 w-5" />
                     </div>
                     <Badge
@@ -228,30 +228,30 @@ export default function SubjectsHubPage() {
                     </Badge>
                   </div>
 
-                  <h2 className="mt-4 text-base font-semibold text-white group-hover:text-purple-300">
+                  <h2 className="mt-4 text-base font-semibold text-theme-text group-hover:text-brand-purple">
                     {subject.name}
                   </h2>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-theme-muted">
                     {subject.description}
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-2 border-t border-slate-800/80 pt-4">
+                <div className="mt-5 space-y-2 border-t border-theme-border pt-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">
+                    <span className="text-theme-muted">
                       {subject.completedTopics}/{subject.totalTopics} topics completed
                     </span>
-                    <span className="font-mono font-semibold text-slate-200">
+                    <span className="font-mono font-semibold text-theme-text">
                       {subject.progressPercent}%
                     </span>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-theme-lavender">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-brand-purple to-brand-blue transition-all"
                       style={{ width: `${subject.progressPercent}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-end pt-1 text-xs font-medium text-purple-400">
+                  <div className="flex items-center justify-end pt-1 text-xs font-medium text-brand-purple">
                     Open module
                     <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>

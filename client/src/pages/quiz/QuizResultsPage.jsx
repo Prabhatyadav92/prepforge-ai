@@ -89,7 +89,7 @@ export default function QuizResultsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/quizzes"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted hover:text-theme-text"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Quiz Builder
@@ -113,49 +113,49 @@ export default function QuizResultsPage() {
       {/* Summary Banner */}
       <Card className="grid grid-cols-1 gap-6 md:grid-cols-5">
         <div className="md:col-span-2">
-          <p className="text-xs text-slate-400">{activeAttempt.quiz?.title}</p>
+          <p className="text-xs text-theme-muted">{activeAttempt.quiz?.title}</p>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-4xl font-bold text-white">
+            <span className="text-4xl font-bold text-theme-text">
               {activeAttempt.accuracy}%
             </span>
-            <span className="text-xs text-slate-400">accuracy</span>
+            <span className="text-xs text-theme-muted">accuracy</span>
           </div>
-          <p className="mt-1 text-xs text-slate-400">
-            Score: <span className="font-semibold text-white">{activeAttempt.score}</span> /{' '}
+          <p className="mt-1 text-xs text-theme-muted">
+            Score: <span className="font-semibold text-theme-text">{activeAttempt.score}</span> /{' '}
             {activeAttempt.maxScore}
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:col-span-3">
-          <div className="rounded-xl border border-slate-800 bg-navy-900/70 p-3">
-            <div className="flex items-center gap-1.5 text-xs text-emerald-400">
+          <div className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-3">
+            <div className="flex items-center gap-1.5 text-xs text-emerald-600">
               <CheckCircle2 className="h-3.5 w-3.5" /> Correct
             </div>
-            <p className="mt-1.5 text-xl font-bold text-white">
+            <p className="mt-1.5 text-xl font-bold text-theme-text">
               {activeAttempt.correctCount}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-navy-900/70 p-3">
-            <div className="flex items-center gap-1.5 text-xs text-rose-400">
+          <div className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-3">
+            <div className="flex items-center gap-1.5 text-xs text-rose-600">
               <XCircle className="h-3.5 w-3.5" /> Incorrect
             </div>
-            <p className="mt-1.5 text-xl font-bold text-white">
+            <p className="mt-1.5 text-xl font-bold text-theme-text">
               {activeAttempt.incorrectCount}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-navy-900/70 p-3">
-            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-3">
+            <div className="flex items-center gap-1.5 text-xs text-theme-muted">
               <MinusCircle className="h-3.5 w-3.5" /> Skipped
             </div>
-            <p className="mt-1.5 text-xl font-bold text-white">
+            <p className="mt-1.5 text-xl font-bold text-theme-text">
               {activeAttempt.unattemptedCount}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-navy-900/70 p-3">
-            <div className="flex items-center gap-1.5 text-xs text-purple-400">
+          <div className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-3">
+            <div className="flex items-center gap-1.5 text-xs text-brand-purple">
               <Clock className="h-3.5 w-3.5" /> Time Taken
             </div>
-            <p className="mt-1.5 text-xl font-bold text-white">{formattedTime}</p>
+            <p className="mt-1.5 text-xl font-bold text-theme-text">{formattedTime}</p>
           </div>
         </div>
       </Card>
@@ -164,8 +164,8 @@ export default function QuizResultsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7">
           <div className="mb-4 flex items-center gap-2">
-            <Target className="h-4 w-4 text-purple-400" />
-            <h2 className="text-sm font-semibold text-white">
+            <Target className="h-4 w-4 text-brand-purple" />
+            <h2 className="text-sm font-semibold text-theme-text">
               Topic-Wise Accuracy Breakdown
             </h2>
           </div>
@@ -190,14 +190,14 @@ export default function QuizResultsPage() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="text-xs text-slate-400">No topic breakdown available.</p>
+            <p className="text-xs text-theme-muted">No topic breakdown available.</p>
           )}
         </Card>
 
         <Card className="lg:col-span-5">
           <div className="mb-4 flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-amber-400" />
-            <h2 className="text-sm font-semibold text-white">
+            <AlertTriangle className="h-4 w-4 text-amber-600" />
+            <h2 className="text-sm font-semibold text-theme-text">
               Weak-Topic Identification
             </h2>
           </div>
@@ -207,11 +207,11 @@ export default function QuizResultsPage() {
               {activeAttempt.weakTopics.map((wt) => (
                 <div
                   key={wt.topicTitle}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 p-3.5"
                 >
                   <div>
-                    <p className="text-xs font-semibold text-white">{wt.topicTitle}</p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-xs font-semibold text-theme-text">{wt.topicTitle}</p>
+                    <p className="text-[11px] text-theme-muted">
                       {wt.subjectName} &bull; {wt.accuracy}% accuracy
                     </p>
                   </div>
@@ -227,7 +227,7 @@ export default function QuizResultsPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4 text-xs text-emerald-200">
+            <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-xs text-emerald-800">
               Great work! You scored 70%+ across every topic in this assessment.
             </div>
           )}
@@ -237,7 +237,7 @@ export default function QuizResultsPage() {
       {/* Detailed Question-by-Question Review */}
       <Card>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-semibold text-white">
+          <h2 className="text-sm font-semibold text-theme-text">
             Detailed Explanations & Review
           </h2>
           <div className="flex gap-2">
@@ -253,7 +253,7 @@ export default function QuizResultsPage() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                   reviewFilter === tab.id
                     ? 'bg-brand-purple text-white'
-                    : 'border border-slate-800 bg-navy-900 text-slate-400 hover:text-white'
+                    : 'border border-theme-border bg-theme-softPurple/60 text-theme-muted hover:text-theme-text'
                 }`}
               >
                 {tab.label}
@@ -266,11 +266,11 @@ export default function QuizResultsPage() {
           {filteredQuestions.map((q, idx) => (
             <div
               key={q._id}
-              className="rounded-xl border border-slate-800 bg-navy-900/50 p-5"
+              className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-5"
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs text-slate-400">#{idx + 1}</span>
+                  <span className="font-mono text-xs text-theme-muted">#{idx + 1}</span>
                   {q.isCorrect ? (
                     <Badge tone="success">Correct</Badge>
                   ) : (
@@ -280,19 +280,19 @@ export default function QuizResultsPage() {
                   )}
                   {q.topic?.title && <Badge tone="neutral">{q.topic.title}</Badge>}
                 </div>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-theme-muted">
                   Your answer:{' '}
-                  <span className="font-mono text-slate-200">
+                  <span className="font-mono text-theme-text">
                     {q.selectedOptions?.length ? q.selectedOptions.join(', ') : '—'}
                   </span>{' '}
                   &bull; Correct:{' '}
-                  <span className="font-mono text-emerald-300">
+                  <span className="font-mono text-emerald-700">
                     {q.correctAnswers?.join(', ')}
                   </span>
                 </span>
               </div>
 
-              <p className="text-sm font-medium text-white">{q.prompt}</p>
+              <p className="text-sm font-medium text-theme-text">{q.prompt}</p>
 
               {q.codeSnippet && (
                 <div className="mt-3">
@@ -301,8 +301,8 @@ export default function QuizResultsPage() {
               )}
 
               {q.explanation && (
-                <div className="mt-3 rounded-lg border border-slate-800 bg-navy-950/70 p-3 text-xs leading-relaxed text-slate-300">
-                  <span className="font-semibold text-slate-100">Explanation: </span>
+                <div className="mt-3 rounded-lg border border-theme-border bg-white p-3 text-xs leading-relaxed text-theme-text/80">
+                  <span className="font-semibold text-theme-text">Explanation: </span>
                   {q.explanation}
                 </div>
               )}

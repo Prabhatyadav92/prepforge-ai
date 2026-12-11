@@ -50,16 +50,16 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/90 bg-navy-850 p-7 shadow-card">
+    <div className="rounded-2xl border border-theme-border bg-white p-7 shadow-card">
       <div className="mb-5">
-        <h2 className="text-xl font-bold text-white">Create your student account</h2>
-        <p className="mt-1 text-xs text-slate-400">
+        <h2 className="text-xl font-bold text-theme-text">Create your student account</h2>
+        <p className="mt-1 text-xs text-theme-muted">
           Personalize your MERN & campus placement preparation roadmap.
         </p>
       </div>
 
       {error && (
-        <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+        <div className="mb-4 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
           {error}
         </div>
       )}
@@ -144,9 +144,9 @@ export default function RegisterPage() {
         </Button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-slate-400">
+      <p className="mt-5 text-center text-xs text-theme-muted">
         Already have an account?{' '}
-        <Link to="/login" className="font-semibold text-purple-400 hover:text-purple-300">
+        <Link to="/login" className="font-semibold text-brand-purple hover:text-brand-purple">
           Sign in
         </Link>
       </p>

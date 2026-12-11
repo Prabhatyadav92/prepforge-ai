@@ -55,9 +55,10 @@ export default function App() {
         position="top-right"
         toastOptions={{
           style: {
-            background: '#151C2C',
-            color: '#F8FAFC',
-            border: '1px solid #1E293B',
+            background: '#FFFFFF',
+            color: '#202039',
+            border: '1px solid #EBE9F3',
+            boxShadow: '0 4px 20px rgba(102, 87, 217, 0.12)',
             fontSize: '13px',
           },
         }}

@@ -11,12 +11,12 @@ import {
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-slate-700 bg-navy-900 px-3 py-2 text-xs shadow-lg">
-      <p className="mb-1 font-semibold text-slate-200">{label}</p>
+    <div className="rounded-lg border border-theme-border bg-white px-3 py-2 text-xs shadow-soft">
+      <p className="mb-1 font-semibold text-theme-text">{label}</p>
       {payload.map((entry) => (
-        <div key={entry.dataKey} className="flex items-center justify-between gap-4 text-slate-300">
+        <div key={entry.dataKey} className="flex items-center justify-between gap-4 text-theme-muted">
           <span>{entry.name}</span>
-          <span className="font-mono font-semibold text-white">{entry.value}%</span>
+          <span className="font-mono font-semibold text-theme-text">{entry.value}%</span>
         </div>
       ))}
     </div>
@@ -30,20 +30,20 @@ export default function ProgressTrendChart({ data = [] }) {
         <AreaChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
           <defs>
             <linearGradient id="prepScoreFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#7C3AED" stopOpacity={0.32} />
-              <stop offset="95%" stopColor="#7C3AED" stopOpacity={0} />
+              <stop offset="5%" stopColor="#8B72E8" stopOpacity={0.3} />
+              <stop offset="95%" stopColor="#8B72E8" stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#EBE9F3" vertical={false} />
           <XAxis
             dataKey="label"
-            tick={{ fill: '#94A3B8', fontSize: 12 }}
-            axisLine={{ stroke: '#1E293B' }}
+            tick={{ fill: '#9695AA', fontSize: 12 }}
+            axisLine={{ stroke: '#EBE9F3' }}
             tickLine={false}
           />
           <YAxis
             domain={[0, 100]}
-            tick={{ fill: '#94A3B8', fontSize: 12 }}
+            tick={{ fill: '#9695AA', fontSize: 12 }}
             axisLine={false}
             tickLine={false}
           />
@@ -52,7 +52,7 @@ export default function ProgressTrendChart({ data = [] }) {
             type="monotone"
             dataKey="score"
             name="Prep Score"
-            stroke="#8B5CF6"
+            stroke="#6657D9"
             strokeWidth={2.5}
             fill="url(#prepScoreFill)"
           />

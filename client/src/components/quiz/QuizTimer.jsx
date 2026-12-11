@@ -39,11 +39,11 @@ export default function QuizTimer({ expiresAt, onExpire }) {
     <div
       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold ${
         urgent
-          ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-          : 'border-slate-700 bg-navy-900 text-slate-100'
+          ? 'border-rose-300 bg-rose-50 text-rose-700'
+          : 'border-theme-border bg-white text-theme-text'
       }`}
     >
-      <Clock className={`h-3.5 w-3.5 ${urgent ? 'text-rose-400 animate-pulse' : 'text-purple-400'}`} />
+      <Clock className={`h-3.5 w-3.5 ${urgent ? 'text-rose-500 animate-pulse' : 'text-brand-purple'}`} />
       <span>{formatted}</span>
     </div>
   );

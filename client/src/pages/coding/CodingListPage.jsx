@@ -71,10 +71,10 @@ export default function CodingListPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">
+          <h1 className="text-xl font-bold text-theme-text">
             Coding Practice & Sandboxed Lab
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-theme-muted">
             {totalPublished} famous DSA & JavaScript interview problems in Monaco Editor with isolated sandboxed test execution.
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function CodingListPage() {
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                 category === cat
                   ? 'bg-brand-purple text-white'
-                  : 'border border-slate-800 bg-navy-850 text-slate-400 hover:text-white'
+                  : 'border border-theme-border bg-white text-theme-muted hover:text-theme-text'
               }`}
             >
               {cat}
@@ -123,7 +123,7 @@ export default function CodingListPage() {
           <select
             value={difficulty}
             onChange={(e) => handleFilterChange(setDifficulty)(e.target.value)}
-            className="rounded-lg border border-slate-800 bg-navy-850 px-3 py-2 text-xs text-slate-200 focus:border-brand-purple focus:outline-none"
+            className="rounded-lg border border-theme-border bg-white px-3 py-2 text-xs text-theme-text focus:border-brand-purple focus:outline-none"
           >
             {DIFFICULTIES.map((d) => (
               <option key={d} value={d}>
@@ -135,7 +135,7 @@ export default function CodingListPage() {
           <select
             value={status}
             onChange={(e) => handleFilterChange(setStatus)(e.target.value)}
-            className="rounded-lg border border-slate-800 bg-navy-850 px-3 py-2 text-xs text-slate-200 focus:border-brand-purple focus:outline-none"
+            className="rounded-lg border border-theme-border bg-white px-3 py-2 text-xs text-theme-text focus:border-brand-purple focus:outline-none"
           >
             {STATUS_FILTERS.map((s) => (
               <option key={s.id} value={s.id}>
@@ -146,13 +146,13 @@ export default function CodingListPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-theme-muted" />
           <input
             type="search"
             value={search}
             onChange={(e) => handleFilterChange(setSearch)(e.target.value)}
             placeholder="Search 300+ DSA problems..."
-            className="w-full rounded-lg border border-slate-800 bg-navy-850 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+            className="w-full rounded-lg border border-theme-border bg-white py-2 pl-9 pr-3 text-xs text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
           />
         </div>
       </div>
@@ -184,7 +184,7 @@ export default function CodingListPage() {
         <Card padding="p-0" className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 bg-navy-900/80 text-[11px] uppercase tracking-wider text-slate-400">
+              <thead className="border-b border-theme-border bg-theme-softPurple/50 text-[11px] uppercase tracking-wider text-theme-muted">
                 <tr>
                   <th className="px-4 py-3">Status</th>
                   <th className="px-4 py-3">Problem</th>
@@ -196,18 +196,18 @@ export default function CodingListPage() {
               </thead>
               <tbody className="divide-y divide-slate-800/70">
                 {problems.map((p) => (
-                  <tr key={p._id} className="transition-colors hover:bg-navy-900/50">
+                  <tr key={p._id} className="transition-colors hover:bg-theme-softPurple/50">
                     <td className="px-4 py-3.5">
                       {p.isSolved ? (
-                        <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       ) : (
-                        <Circle className="h-4 w-4 text-slate-600" />
+                        <Circle className="h-4 w-4 text-theme-muted" />
                       )}
                     </td>
                     <td className="px-4 py-3.5">
                       <Link
                         to={`/coding/${p.slug}`}
-                        className="font-semibold text-slate-100 hover:text-purple-300"
+                        className="font-semibold text-theme-text hover:text-brand-purple"
                       >
                         {p.title}
                       </Link>
@@ -228,13 +228,13 @@ export default function CodingListPage() {
                         {p.difficulty}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-400">
+                    <td className="px-4 py-3.5 font-mono text-theme-muted">
                       {p.totalSubmissions > 0 ? `${p.acceptanceRate}%` : '—'}
                     </td>
                     <td className="px-4 py-3.5 text-right">
                       <Link
                         to={`/coding/${p.slug}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-700/80 bg-navy-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-purple-500/40 hover:text-purple-300"
+                        className="inline-flex items-center gap-1 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 text-xs font-medium text-theme-text hover:border-brand-secondary/40 hover:text-brand-purple"
                       >
                         Solve
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -247,10 +247,10 @@ export default function CodingListPage() {
           </div>
 
           {pagination && pagination.totalPages > 1 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-navy-900/60 px-4 py-3 text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-theme-border bg-theme-softPurple/50 px-4 py-3 text-xs text-theme-muted">
               <span>
-                Page <span className="font-mono text-white">{pagination.page}</span> of{' '}
-                <span className="font-mono text-white">{pagination.totalPages}</span> &bull;{' '}
+                Page <span className="font-mono text-theme-text">{pagination.page}</span> of{' '}
+                <span className="font-mono text-theme-text">{pagination.totalPages}</span> &bull;{' '}
                 {pagination.total} matching problems
               </span>
               <div className="flex items-center gap-2">

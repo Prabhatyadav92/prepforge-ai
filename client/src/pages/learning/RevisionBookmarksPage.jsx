@@ -32,8 +32,8 @@ export default function RevisionBookmarksPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">Revision Bookmarks</h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <h1 className="text-xl font-bold text-theme-text">Revision Bookmarks</h1>
+          <p className="mt-1 text-xs text-theme-muted">
             Quick-access cheat sheet of saved topics and common mistakes for pre-interview revision.
           </p>
         </div>
@@ -79,34 +79,34 @@ export default function RevisionBookmarksPage() {
                   <button
                     type="button"
                     onClick={() => handleRemove(topic._id)}
-                    className="rounded-md p-1.5 text-slate-500 hover:bg-rose-500/10 hover:text-rose-400"
+                    className="rounded-md p-1.5 text-theme-muted hover:bg-rose-50 hover:text-rose-600"
                     title="Remove bookmark"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
 
-                <h2 className="mt-3 text-base font-semibold text-white">
+                <h2 className="mt-3 text-base font-semibold text-theme-text">
                   {topic.title}
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">{topic.summary}</p>
+                <p className="mt-1 text-xs text-theme-muted">{topic.summary}</p>
 
                 {topic.content?.commonMistakes?.[0] && (
-                  <div className="mt-3 rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-[11px] text-amber-200">
+                  <div className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
                     <span className="font-semibold">Quick Reminder: </span>
                     {topic.content.commonMistakes[0].fix}
                   </div>
                 )}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-800 pt-3">
-                <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+              <div className="mt-4 flex items-center justify-between border-t border-theme-border pt-3">
+                <span className="inline-flex items-center gap-1 text-[11px] text-theme-muted">
                   <Clock className="h-3 w-3" />
                   {topic.estimatedMinutes} min
                 </span>
                 <Link
                   to={`/learn/${topic.subject?.slug}/${topic.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-purple-400 hover:text-purple-300"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-brand-purple hover:text-brand-purple"
                 >
                   Open revision
                   <ArrowRight className="h-3.5 w-3.5" />

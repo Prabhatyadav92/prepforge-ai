@@ -59,7 +59,7 @@ export default function SubjectDetailPage() {
     <div className="space-y-6">
       <Link
         to="/learn"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted hover:text-theme-text"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         All Learning Modules
@@ -73,16 +73,16 @@ export default function SubjectDetailPage() {
             >
               {currentSubject.category}
             </Badge>
-            <h1 className="mt-2 text-2xl font-bold text-white">
+            <h1 className="mt-2 text-2xl font-bold text-theme-text">
               {currentSubject.name}
             </h1>
-            <p className="mt-1 max-w-2xl text-xs text-slate-400">
+            <p className="mt-1 max-w-2xl text-xs text-theme-muted">
               {currentSubject.description}
             </p>
           </div>
-          <div className="shrink-0 rounded-xl border border-slate-800 bg-navy-900/90 px-4 py-3 text-right">
-            <p className="text-[11px] text-slate-400">Module Progress</p>
-            <p className="mt-0.5 font-mono text-lg font-bold text-white">
+          <div className="shrink-0 rounded-xl border border-theme-border bg-theme-softPurple/50 px-4 py-3 text-right">
+            <p className="text-[11px] text-theme-muted">Module Progress</p>
+            <p className="mt-0.5 font-mono text-lg font-bold text-theme-text">
               {completedCount}/{subjectTopics.length} Topics
             </p>
           </div>
@@ -100,7 +100,7 @@ export default function SubjectDetailPage() {
               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                 difficulty === diff
                   ? 'bg-brand-purple text-white'
-                  : 'border border-slate-800 bg-navy-850 text-slate-400 hover:text-white'
+                  : 'border border-theme-border bg-white text-theme-muted hover:text-theme-text'
               }`}
             >
               {diff}
@@ -109,13 +109,13 @@ export default function SubjectDetailPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-theme-muted" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter topics in this module..."
-            className="w-full rounded-lg border border-slate-800 bg-navy-850 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+            className="w-full rounded-lg border border-theme-border bg-white py-2 pl-9 pr-3 text-xs text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
           />
         </div>
       </div>
@@ -146,20 +146,20 @@ export default function SubjectDetailPage() {
             <Link
               key={topic._id}
               to={`/learn/${subjectSlug}/${topic.slug}`}
-              className="group flex flex-col justify-between gap-4 rounded-xl border border-slate-800/90 bg-navy-850 p-5 transition-colors hover:border-purple-500/40 sm:flex-row sm:items-center"
+              className="group flex flex-col justify-between gap-4 rounded-xl border border-theme-border bg-white p-5 transition-colors hover:border-brand-secondary/40 sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-4">
                 <div className="mt-0.5 shrink-0">
                   {topic.isCompleted ? (
-                    <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600" />
                   ) : (
-                    <Circle className="h-5 w-5 text-slate-600 group-hover:text-purple-400" />
+                    <Circle className="h-5 w-5 text-theme-muted group-hover:text-brand-purple" />
                   )}
                 </div>
 
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] text-slate-500">
+                    <span className="font-mono text-[11px] text-theme-muted">
                       #{String(index + 1).padStart(2, '0')}
                     </span>
                     <Badge
@@ -173,16 +173,16 @@ export default function SubjectDetailPage() {
                     >
                       {topic.difficulty}
                     </Badge>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-theme-muted">
                       <Clock className="h-3 w-3" />
                       {topic.estimatedMinutes} min
                     </span>
                   </div>
 
-                  <h2 className="mt-1.5 text-base font-semibold text-white group-hover:text-purple-300">
+                  <h2 className="mt-1.5 text-base font-semibold text-theme-text group-hover:text-brand-purple">
                     {topic.title}
                   </h2>
-                  <p className="mt-1 text-xs text-slate-400">{topic.summary}</p>
+                  <p className="mt-1 text-xs text-theme-muted">{topic.summary}</p>
                 </div>
               </div>
 
@@ -192,14 +192,14 @@ export default function SubjectDetailPage() {
                   onClick={(e) => handleToggleBookmark(e, topic._id)}
                   className={`rounded-lg border p-2 transition-colors ${
                     topic.isBookmarked
-                      ? 'border-purple-500/40 bg-brand-purpleSoft text-purple-300'
-                      : 'border-slate-800 bg-navy-900 text-slate-400 hover:text-white'
+                      ? 'border-brand-secondary/40 bg-brand-purpleSoft text-brand-purple'
+                      : 'border-theme-border bg-theme-softPurple/60 text-theme-muted hover:text-theme-text'
                   }`}
                   title={topic.isBookmarked ? 'Remove bookmark' : 'Bookmark for revision'}
                 >
                   <Bookmark className="h-4 w-4" />
                 </button>
-                <span className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs font-medium text-slate-200 group-hover:border-purple-500/40 group-hover:text-purple-300">
+                <span className="inline-flex items-center gap-1 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs font-medium text-theme-text group-hover:border-brand-secondary/40 group-hover:text-brand-purple">
                   Read
                   <ArrowRight className="h-3.5 w-3.5" />
                 </span>

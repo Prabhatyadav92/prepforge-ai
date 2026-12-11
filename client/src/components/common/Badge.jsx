@@ -1,11 +1,11 @@
 export default function Badge({ children, tone = 'neutral', className = '' }) {
   const tones = {
-    neutral: 'bg-slate-800/90 text-slate-300 border-slate-700/70',
-    purple: 'bg-brand-purpleSoft text-purple-300 border-purple-500/30',
-    blue: 'bg-brand-blueSoft text-blue-300 border-blue-500/30',
-    success: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-    warning: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-    danger: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    neutral: 'bg-theme-softPurple text-theme-muted border-theme-border',
+    purple: 'bg-theme-lavender text-brand-purple border-brand-secondary/30',
+    blue: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    warning: 'bg-amber-50 text-amber-700 border-amber-200',
+    danger: 'bg-rose-50 text-rose-700 border-rose-200',
   };
 
   return (

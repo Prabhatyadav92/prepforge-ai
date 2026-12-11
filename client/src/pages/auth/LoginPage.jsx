@@ -71,17 +71,17 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/90 bg-navy-850/95 p-7 shadow-card backdrop-blur-sm">
+    <div className="rounded-2xl border border-theme-border bg-white p-7 shadow-soft">
       <div className="mb-6 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">
+          <h2 className="text-xl font-bold tracking-tight text-theme-text">
             Sign in to PrepForge AI
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-theme-muted">
             Continue your MERN &amp; campus placement preparation.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 text-[11px] font-medium text-purple-300">
+        <span className="inline-flex items-center gap-1 rounded-full border border-brand-secondary/30 bg-theme-lavender px-2.5 py-1 text-[11px] font-medium text-brand-purple">
           <ShieldCheck className="h-3.5 w-3.5" />
           Secure
         </span>
@@ -90,9 +90,9 @@ export default function LoginPage() {
       {error && (
         <div
           role="alert"
-          className="mb-4 flex items-start gap-2.5 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300"
+          className="mb-4 flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
           <span>{error}</span>
         </div>
       )}
@@ -113,12 +113,12 @@ export default function LoginPage() {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="password" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="password" className="block text-xs font-medium text-theme-text">
               Password
             </label>
             <Link
               to="/forgot-password"
-              className="text-xs font-medium text-purple-400 transition-colors hover:text-purple-300"
+              className="text-xs font-medium text-brand-purple transition-colors hover:text-brand-purpleHover"
             >
               Forgot password?
             </Link>
@@ -137,7 +137,7 @@ export default function LoginPage() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="rounded p-1 text-slate-400 transition-colors hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-purple/40"
+                className="rounded p-1 text-theme-muted transition-colors hover:text-theme-text focus:outline-none focus:ring-2 focus:ring-brand-purple/30"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -153,16 +153,16 @@ export default function LoginPage() {
       </form>
 
       <div className="my-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-slate-800" />
-        <span className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+        <div className="h-px flex-1 bg-theme-border" />
+        <span className="text-[11px] font-medium uppercase tracking-wider text-theme-muted">
           New to PrepForge AI?
         </span>
-        <div className="h-px flex-1 bg-slate-800" />
+        <div className="h-px flex-1 bg-theme-border" />
       </div>
 
       <Link
         to="/register"
-        className="flex w-full items-center justify-center rounded-lg border border-slate-700/80 bg-navy-900/70 px-4 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-purple-500/50 hover:bg-navy-900 hover:text-white"
+        className="flex w-full items-center justify-center rounded-lg border border-theme-border bg-theme-softPurple/70 px-4 py-2.5 text-xs font-semibold text-brand-purple transition-colors hover:border-brand-secondary/50 hover:bg-theme-lavender"
       >
         Create student account
       </Link>

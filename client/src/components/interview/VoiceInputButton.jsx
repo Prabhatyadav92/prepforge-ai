@@ -65,8 +65,8 @@ export default function VoiceInputButton({ onTranscript, disabled = false }) {
       onClick={toggleListening}
       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors disabled:opacity-50 ${
         listening
-          ? 'border-rose-500/60 bg-rose-500/15 text-rose-300'
-          : 'border-slate-700 bg-navy-900 text-slate-300 hover:border-purple-500/40 hover:text-white'
+          ? 'border-rose-300 bg-rose-50 text-rose-700'
+          : 'border-theme-border bg-white text-theme-text hover:border-brand-secondary/50 hover:bg-theme-softPurple'
       }`}
       title="Dictate your answer using microphone"
     >
@@ -77,7 +77,7 @@ export default function VoiceInputButton({ onTranscript, disabled = false }) {
         </>
       ) : (
         <>
-          <Mic className="h-3.5 w-3.5 text-purple-400" />
+          <Mic className="h-3.5 w-3.5 text-brand-purple" />
           Voice Input
         </>
       )}

@@ -119,7 +119,7 @@ export default function CodingWorkspacePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/coding"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted hover:text-theme-text"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Coding Problems
@@ -149,7 +149,7 @@ export default function CodingWorkspacePage() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left Pane: Problem Description, Hints, Editorial, Submissions */}
         <Card className="flex h-[680px] flex-col lg:col-span-5" padding="p-0">
-          <div className="flex flex-wrap gap-1 border-b border-slate-800 px-3 py-2.5">
+          <div className="flex flex-wrap gap-1 border-b border-theme-border px-3 py-2.5">
             {LEFT_TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -157,8 +157,8 @@ export default function CodingWorkspacePage() {
                 onClick={() => setLeftTab(id)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors ${
                   leftTab === id
-                    ? 'bg-brand-purpleSoft text-purple-200'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-brand-purpleSoft text-brand-purple'
+                    : 'text-theme-muted hover:text-theme-text'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -171,32 +171,32 @@ export default function CodingWorkspacePage() {
             {leftTab === 'description' && (
               <>
                 <div>
-                  <h1 className="text-lg font-bold text-white">
+                  <h1 className="text-lg font-bold text-theme-text">
                     {currentProblem.title}
                   </h1>
-                  <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-slate-300">
+                  <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-theme-text/80">
                     {currentProblem.description}
                   </p>
                 </div>
 
                 {currentProblem.examples?.length > 0 && (
                   <div className="space-y-3">
-                    <h2 className="font-semibold text-slate-200">Examples</h2>
+                    <h2 className="font-semibold text-theme-text">Examples</h2>
                     {currentProblem.examples.map((ex, i) => (
                       <div
                         key={i}
-                        className="rounded-xl border border-slate-800 bg-navy-900/70 p-3.5 font-mono text-xs"
+                        className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-3.5 font-mono text-xs"
                       >
-                        <p className="text-slate-300">
-                          <span className="font-semibold text-slate-400">Input: </span>
+                        <p className="text-theme-text/80">
+                          <span className="font-semibold text-theme-muted">Input: </span>
                           {ex.input}
                         </p>
-                        <p className="mt-1 text-emerald-300">
-                          <span className="font-semibold text-slate-400">Output: </span>
+                        <p className="mt-1 text-emerald-700">
+                          <span className="font-semibold text-theme-muted">Output: </span>
                           {ex.output}
                         </p>
                         {ex.explanation && (
-                          <p className="mt-1.5 font-sans text-slate-400">
+                          <p className="mt-1.5 font-sans text-theme-muted">
                             {ex.explanation}
                           </p>
                         )}
@@ -207,8 +207,8 @@ export default function CodingWorkspacePage() {
 
                 {currentProblem.constraints?.length > 0 && (
                   <div>
-                    <h2 className="mb-2 font-semibold text-slate-200">Constraints</h2>
-                    <ul className="list-inside list-disc space-y-1 font-mono text-[11px] text-slate-400">
+                    <h2 className="mb-2 font-semibold text-theme-text">Constraints</h2>
+                    <ul className="list-inside list-disc space-y-1 font-mono text-[11px] text-theme-muted">
                       {currentProblem.constraints.map((c, i) => (
                         <li key={i}>{c}</li>
                       ))}
@@ -220,13 +220,13 @@ export default function CodingWorkspacePage() {
 
             {leftTab === 'hints' && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-white">Problem Hints</h2>
+                <h2 className="text-sm font-semibold text-theme-text">Problem Hints</h2>
                 {(currentProblem.hints || []).map((hint, i) => (
                   <div
                     key={i}
-                    className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 text-slate-200"
+                    className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-theme-text"
                   >
-                    <span className="font-semibold text-amber-300">Hint {i + 1}: </span>
+                    <span className="font-semibold text-amber-700">Hint {i + 1}: </span>
                     {hint}
                   </div>
                 ))}
@@ -235,10 +235,10 @@ export default function CodingWorkspacePage() {
 
             {leftTab === 'editorial' && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="text-sm font-semibold text-theme-text">
                   Approach & Complexity
                 </h2>
-                <p className="whitespace-pre-line text-sm leading-relaxed text-slate-300">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-theme-text/80">
                   {currentProblem.editorialSolution || 'Editorial coming soon.'}
                 </p>
               </div>
@@ -246,11 +246,11 @@ export default function CodingWorkspacePage() {
 
             {leftTab === 'submissions' && (
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="text-sm font-semibold text-theme-text">
                   Submission History
                 </h2>
                 {submissions.length === 0 ? (
-                  <p className="text-slate-400">
+                  <p className="text-theme-muted">
                     No submissions yet for this problem.
                   </p>
                 ) : (
@@ -265,7 +265,7 @@ export default function CodingWorkspacePage() {
                           toast.success('Loaded submission code into editor');
                         }
                       }}
-                      className="flex w-full items-center justify-between rounded-xl border border-slate-800 bg-navy-900/60 p-3 text-left hover:border-purple-500/40"
+                      className="flex w-full items-center justify-between rounded-xl border border-theme-border bg-theme-softPurple/50 p-3 text-left hover:border-brand-secondary/40"
                     >
                       <div>
                         <Badge
@@ -273,13 +273,13 @@ export default function CodingWorkspacePage() {
                         >
                           {sub.status}
                         </Badge>
-                        <p className="mt-1 font-mono text-[11px] text-slate-400">
+                        <p className="mt-1 font-mono text-[11px] text-theme-muted">
                           {sub.language} &bull;{' '}
                           {sub.executionResult?.passedCount ?? 0}/
                           {sub.executionResult?.totalCount ?? 0} cases
                         </p>
                       </div>
-                      <span className="font-mono text-[11px] text-slate-500">
+                      <span className="font-mono text-[11px] text-theme-muted">
                         {sub.executionResult?.runtimeMs ?? 0}ms
                       </span>
                     </button>
@@ -293,12 +293,12 @@ export default function CodingWorkspacePage() {
         {/* Right Pane: Monaco Editor + Sandboxed Test Results */}
         <div className="flex h-[680px] flex-col gap-4 lg:col-span-7">
           <Card className="flex flex-1 flex-col overflow-hidden" padding="p-0">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-navy-900/80 px-4 py-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-theme-border bg-theme-softPurple/50 px-4 py-2.5">
               <div className="flex items-center gap-2">
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-navy-950 px-2.5 py-1.5 text-xs font-medium text-slate-200 focus:border-brand-purple focus:outline-none"
+                  className="rounded-lg border border-theme-border bg-white px-2.5 py-1.5 text-xs font-medium text-theme-text focus:border-brand-purple focus:outline-none"
                 >
                   <option value="javascript">JavaScript (Node 18)</option>
                   <option value="python">Python 3</option>
@@ -306,7 +306,7 @@ export default function CodingWorkspacePage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-navy-950 px-2.5 py-1.5 text-xs text-slate-400 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-lg border border-theme-border bg-white px-2.5 py-1.5 text-xs text-theme-muted hover:text-theme-text"
                   title="Reset to starter template"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -360,7 +360,7 @@ export default function CodingWorkspacePage() {
           {/* Test Cases & Output Drawer */}
           <Card className="h-56 overflow-y-auto" padding="p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-theme-muted">
                 Sandboxed Execution Output
               </h2>
               {executionOutput && (
@@ -372,7 +372,7 @@ export default function CodingWorkspacePage() {
                   >
                     {executionOutput.status}
                   </Badge>
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-theme-muted">
                     {executionOutput.passedCount}/{executionOutput.totalCount} passed &bull;{' '}
                     {executionOutput.runtimeMs}ms
                   </span>
@@ -381,23 +381,23 @@ export default function CodingWorkspacePage() {
             </div>
 
             {execError && (
-              <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                 <span>{execError}</span>
               </div>
             )}
 
             {!executionOutput && !execError && (
-              <div className="space-y-2 text-xs text-slate-400">
+              <div className="space-y-2 text-xs text-theme-muted">
                 <p>Sample test cases ({currentProblem.visibleTestCases?.length || 0} visible):</p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {(currentProblem.visibleTestCases || []).map((tc) => (
                     <div
                       key={tc.index}
-                      className="rounded-lg border border-slate-800 bg-navy-900/60 p-2.5 font-mono text-[11px]"
+                      className="rounded-lg border border-theme-border bg-theme-softPurple/50 p-2.5 font-mono text-[11px]"
                     >
-                      <p className="text-slate-400">Input: {tc.displayInput}</p>
-                      <p className="text-slate-200">Expected: {tc.displayExpected}</p>
+                      <p className="text-theme-muted">Input: {tc.displayInput}</p>
+                      <p className="text-theme-text">Expected: {tc.displayExpected}</p>
                     </div>
                   ))}
                 </div>
@@ -407,12 +407,12 @@ export default function CodingWorkspacePage() {
             {executionOutput && (
               <div className="space-y-3 text-xs">
                 {executionOutput.stderr && (
-                  <pre className="overflow-x-auto rounded-lg border border-rose-500/30 bg-rose-500/10 p-2.5 font-mono text-[11px] text-rose-200">
+                  <pre className="overflow-x-auto rounded-lg border border-rose-300 bg-rose-50 p-2.5 font-mono text-[11px] text-rose-800">
                     {executionOutput.stderr}
                   </pre>
                 )}
                 {executionOutput.stdout && (
-                  <pre className="overflow-x-auto rounded-lg border border-slate-800 bg-navy-950 p-2.5 font-mono text-[11px] text-slate-300">
+                  <pre className="overflow-x-auto rounded-lg border border-theme-border bg-white p-2.5 font-mono text-[11px] text-theme-text/80">
                     stdout: {executionOutput.stdout}
                   </pre>
                 )}
@@ -422,29 +422,29 @@ export default function CodingWorkspacePage() {
                       key={tc.index}
                       className={`rounded-lg border p-2.5 font-mono text-[11px] ${
                         tc.passed
-                          ? 'border-emerald-500/30 bg-emerald-500/5'
-                          : 'border-rose-500/30 bg-rose-500/5'
+                          ? 'border-emerald-300 bg-emerald-50'
+                          : 'border-rose-300 bg-rose-50'
                       }`}
                     >
                       <div className="mb-1 flex items-center justify-between font-sans font-semibold">
-                        <span className="text-slate-200">
+                        <span className="text-theme-text">
                           Case #{tc.index + 1} {tc.hidden ? '(Hidden)' : ''}
                         </span>
                         {tc.passed ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-400">
+                          <span className="inline-flex items-center gap-1 text-emerald-600">
                             <CheckCircle2 className="h-3.5 w-3.5" /> Pass
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-rose-400">
+                          <span className="inline-flex items-center gap-1 text-rose-600">
                             <XCircle className="h-3.5 w-3.5" /> Fail
                           </span>
                         )}
                       </div>
                       {!tc.hidden && (
                         <>
-                          <p className="truncate text-slate-400">In: {tc.displayInput}</p>
-                          <p className="truncate text-slate-300">Exp: {tc.expectedOutput}</p>
-                          <p className="truncate text-slate-200">
+                          <p className="truncate text-theme-muted">In: {tc.displayInput}</p>
+                          <p className="truncate text-theme-text/80">Exp: {tc.expectedOutput}</p>
+                          <p className="truncate text-theme-text">
                             Got: {tc.error || tc.actualOutput}
                           </p>
                         </>

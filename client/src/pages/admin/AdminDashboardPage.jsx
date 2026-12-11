@@ -195,8 +195,8 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">Admin Console & Analytics</h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <h1 className="text-xl font-bold text-theme-text">Admin Console & Analytics</h1>
+          <p className="mt-1 text-xs text-theme-muted">
             Manage students, curriculum modules, question banks, coding challenges, and platform metrics.
           </p>
         </div>
@@ -216,7 +216,7 @@ export default function AdminDashboardPage() {
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
               activeTab === id
                 ? 'bg-brand-purple text-white'
-                : 'border border-slate-800 bg-navy-850 text-slate-400 hover:text-white'
+                : 'border border-theme-border bg-white text-theme-muted hover:text-theme-text'
             }`}
           >
             <Icon className="h-3.5 w-3.5" />
@@ -244,18 +244,18 @@ export default function AdminDashboardPage() {
                   { label: 'Coding / Interviews / Mocks', value: `${kpis.totalCodingProblems ?? 0} / ${kpis.totalInterviews ?? 0} / ${kpis.totalQuizAttempts ?? 0}`, icon: Bot },
                 ].map(({ label, value, icon: Icon }) => (
                   <Card key={label} padding="p-4">
-                    <div className="flex items-center justify-between text-xs text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-theme-muted">
                       <span>{label}</span>
-                      <Icon className="h-4 w-4 text-purple-400" />
+                      <Icon className="h-4 w-4 text-brand-purple" />
                     </div>
-                    <p className="mt-2 text-xl font-bold text-white">{value}</p>
+                    <p className="mt-2 text-xl font-bold text-theme-text">{value}</p>
                   </Card>
                 ))}
               </div>
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <Card>
-                  <h2 className="mb-4 text-sm font-semibold text-white">
+                  <h2 className="mb-4 text-sm font-semibold text-theme-text">
                     Coding Problems by Category
                   </h2>
                   <div className="h-64 w-full">
@@ -282,7 +282,7 @@ export default function AdminDashboardPage() {
                 </Card>
 
                 <Card>
-                  <h2 className="mb-4 text-sm font-semibold text-white">
+                  <h2 className="mb-4 text-sm font-semibold text-theme-text">
                     Platform Engagement Trend (Events & XP)
                   </h2>
                   <div className="h-64 w-full">
@@ -317,18 +317,18 @@ export default function AdminDashboardPage() {
       {activeTab === 'users' && (
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-white">Registered Users</h2>
+            <h2 className="text-sm font-semibold text-theme-text">Registered Users</h2>
             <input
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search name, email, college..."
-              className="w-64 rounded-lg border border-slate-800 bg-navy-900 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+              className="w-64 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 text-xs text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
             />
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-800 text-slate-400">
+              <thead className="border-b border-theme-border text-theme-muted">
                 <tr>
                   <th className="py-2.5 pr-4">Name</th>
                   <th className="py-2.5 pr-4">Email</th>
@@ -341,9 +341,9 @@ export default function AdminDashboardPage() {
               <tbody className="divide-y divide-slate-800/70">
                 {users.map((u) => (
                   <tr key={u._id}>
-                    <td className="py-3 pr-4 font-medium text-white">{u.fullName}</td>
-                    <td className="py-3 pr-4 text-slate-400">{u.email}</td>
-                    <td className="py-3 pr-4 text-slate-300">{u.targetRole}</td>
+                    <td className="py-3 pr-4 font-medium text-theme-text">{u.fullName}</td>
+                    <td className="py-3 pr-4 text-theme-muted">{u.email}</td>
+                    <td className="py-3 pr-4 text-theme-text/80">{u.targetRole}</td>
                     <td className="py-3 pr-4">
                       <Badge tone={u.role === 'admin' ? 'blue' : 'purple'}>{u.role}</Badge>
                     </td>
@@ -372,7 +372,7 @@ export default function AdminDashboardPage() {
       {activeTab === 'curriculum' && (
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-theme-text">
               Learning Topics ({topics.length})
             </h2>
             <input
@@ -380,18 +380,18 @@ export default function AdminDashboardPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search topics..."
-              className="w-64 rounded-lg border border-slate-800 bg-navy-900 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+              className="w-64 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 text-xs text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
             />
           </div>
           <div className="space-y-2">
             {topics.map((t) => (
               <div
                 key={t._id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-navy-900/50 px-4 py-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 px-4 py-3 text-xs"
               >
                 <div>
-                  <p className="font-semibold text-white">{t.title}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="font-semibold text-theme-text">{t.title}</p>
+                  <p className="text-[11px] text-theme-muted">
                     {t.subject?.name} &bull; {t.difficulty} &bull; {t.estimatedMinutes}m
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => handleTogglePublish('topics', t)}
-                    className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:text-white"
+                    className="rounded-lg border border-theme-border p-1.5 text-theme-text/80 hover:text-theme-text"
                     title="Toggle Publish"
                   >
                     {t.isPublished ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -410,7 +410,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete('topics', t._id)}
-                    className="rounded-lg border border-slate-700 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                    className="rounded-lg border border-theme-border p-1.5 text-rose-600 hover:bg-rose-50"
                     title="Delete Topic"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -427,14 +427,14 @@ export default function AdminDashboardPage() {
         <div className="space-y-6">
           <Card>
             <div className="mb-3 flex items-center gap-2">
-              <Plus className="h-4 w-4 text-purple-400" />
-              <h2 className="text-sm font-semibold text-white">Add MCQ or Interview Question</h2>
+              <Plus className="h-4 w-4 text-brand-purple" />
+              <h2 className="text-sm font-semibold text-theme-text">Add MCQ or Interview Question</h2>
             </div>
             <form onSubmit={handleCreateQuestion} className="grid grid-cols-1 gap-3 sm:grid-cols-4">
               <select
                 value={newQuestion.type}
                 onChange={(e) => setNewQuestion({ ...newQuestion, type: e.target.value })}
-                className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
               >
                 <option value="MCQ">MCQ</option>
                 <option value="Interview">Interview Q&A</option>
@@ -443,7 +443,7 @@ export default function AdminDashboardPage() {
                 value={newQuestion.subject}
                 onChange={(e) => setNewQuestion({ ...newQuestion, subject: e.target.value })}
                 required
-                className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
               >
                 <option value="">Select Subject</option>
                 {subjects.map((s) => (
@@ -454,7 +454,7 @@ export default function AdminDashboardPage() {
                 value={newQuestion.topic}
                 onChange={(e) => setNewQuestion({ ...newQuestion, topic: e.target.value })}
                 required
-                className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
               >
                 <option value="">Select Topic</option>
                 {topics
@@ -466,7 +466,7 @@ export default function AdminDashboardPage() {
               <select
                 value={newQuestion.difficulty}
                 onChange={(e) => setNewQuestion({ ...newQuestion, difficulty: e.target.value })}
-                className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -479,19 +479,19 @@ export default function AdminDashboardPage() {
                 value={newQuestion.prompt}
                 onChange={(e) => setNewQuestion({ ...newQuestion, prompt: e.target.value })}
                 required
-                className="sm:col-span-4 rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                className="sm:col-span-4 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
               />
 
               {newQuestion.type === 'MCQ' ? (
                 <>
-                  <input placeholder="Option A" value={newQuestion.optionA} onChange={(e) => setNewQuestion({ ...newQuestion, optionA: e.target.value })} required className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white" />
-                  <input placeholder="Option B" value={newQuestion.optionB} onChange={(e) => setNewQuestion({ ...newQuestion, optionB: e.target.value })} required className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white" />
-                  <input placeholder="Option C" value={newQuestion.optionC} onChange={(e) => setNewQuestion({ ...newQuestion, optionC: e.target.value })} required className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white" />
-                  <input placeholder="Option D" value={newQuestion.optionD} onChange={(e) => setNewQuestion({ ...newQuestion, optionD: e.target.value })} required className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white" />
+                  <input placeholder="Option A" value={newQuestion.optionA} onChange={(e) => setNewQuestion({ ...newQuestion, optionA: e.target.value })} required className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text" />
+                  <input placeholder="Option B" value={newQuestion.optionB} onChange={(e) => setNewQuestion({ ...newQuestion, optionB: e.target.value })} required className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text" />
+                  <input placeholder="Option C" value={newQuestion.optionC} onChange={(e) => setNewQuestion({ ...newQuestion, optionC: e.target.value })} required className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text" />
+                  <input placeholder="Option D" value={newQuestion.optionD} onChange={(e) => setNewQuestion({ ...newQuestion, optionD: e.target.value })} required className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text" />
                   <select
                     value={newQuestion.correctKey}
                     onChange={(e) => setNewQuestion({ ...newQuestion, correctKey: e.target.value })}
-                    className="rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                    className="rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
                   >
                     <option value="A">Correct: A</option>
                     <option value="B">Correct: B</option>
@@ -502,7 +502,7 @@ export default function AdminDashboardPage() {
                     placeholder="Explanation..."
                     value={newQuestion.explanation}
                     onChange={(e) => setNewQuestion({ ...newQuestion, explanation: e.target.value })}
-                    className="sm:col-span-3 rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                    className="sm:col-span-3 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
                   />
                 </>
               ) : (
@@ -512,7 +512,7 @@ export default function AdminDashboardPage() {
                   value={newQuestion.sampleAnswer}
                   onChange={(e) => setNewQuestion({ ...newQuestion, sampleAnswer: e.target.value })}
                   required
-                  className="sm:col-span-4 rounded-lg border border-slate-800 bg-navy-900 px-3 py-2 text-xs text-white"
+                  className="sm:col-span-4 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-2 text-xs text-theme-text"
                 />
               )}
 
@@ -536,7 +536,7 @@ export default function AdminDashboardPage() {
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                       questionTypeFilter === t
                         ? 'bg-brand-purple text-white'
-                        : 'border border-slate-800 bg-navy-900 text-slate-400'
+                        : 'border border-theme-border bg-theme-softPurple/60 text-theme-muted'
                     }`}
                   >
                     {t === 'all' ? 'All Types' : t}
@@ -548,7 +548,7 @@ export default function AdminDashboardPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search question prompt..."
-                className="w-64 rounded-lg border border-slate-800 bg-navy-900 px-3 py-1.5 text-xs text-white"
+                className="w-64 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 text-xs text-theme-text"
               />
             </div>
 
@@ -556,16 +556,16 @@ export default function AdminDashboardPage() {
               {questions.map((q) => (
                 <div
                   key={q._id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-navy-900/50 px-4 py-3 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 px-4 py-3 text-xs"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <Badge tone={q.type === 'MCQ' ? 'purple' : 'blue'}>{q.type}</Badge>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-theme-muted">
                         {q.subject?.name} &bull; {q.difficulty}
                       </span>
                     </div>
-                    <p className="mt-1 truncate font-medium text-white">{q.prompt}</p>
+                    <p className="mt-1 truncate font-medium text-theme-text">{q.prompt}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge tone={q.isPublished ? 'success' : 'warning'}>
@@ -574,14 +574,14 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => handleTogglePublish('questions', q)}
-                      className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:text-white"
+                      className="rounded-lg border border-theme-border p-1.5 text-theme-text/80 hover:text-theme-text"
                     >
                       {q.isPublished ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete('questions', q._id)}
-                      className="rounded-lg border border-slate-700 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                      className="rounded-lg border border-theme-border p-1.5 text-rose-600 hover:bg-rose-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -597,7 +597,7 @@ export default function AdminDashboardPage() {
       {activeTab === 'coding' && (
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-theme-text">
               Coding Problems ({codingProblems.length} shown)
             </h2>
             <input
@@ -605,7 +605,7 @@ export default function AdminDashboardPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search coding title..."
-              className="w-64 rounded-lg border border-slate-800 bg-navy-900 px-3 py-1.5 text-xs text-white"
+              className="w-64 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 text-xs text-theme-text"
             />
           </div>
 
@@ -613,11 +613,11 @@ export default function AdminDashboardPage() {
             {codingProblems.map((cp) => (
               <div
                 key={cp._id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-navy-900/50 px-4 py-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 px-4 py-3 text-xs"
               >
                 <div>
-                  <p className="font-semibold text-white">{cp.title}</p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="font-semibold text-theme-text">{cp.title}</p>
+                  <p className="text-[11px] text-theme-muted">
                     {cp.category} &bull; {cp.difficulty} &bull; {cp.testCases?.length || 0} test cases
                   </p>
                 </div>
@@ -628,14 +628,14 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => handleTogglePublish('coding-problems', cp)}
-                    className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:text-white"
+                    className="rounded-lg border border-theme-border p-1.5 text-theme-text/80 hover:text-theme-text"
                   >
                     {cp.isPublished ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete('coding-problems', cp._id)}
-                    className="rounded-lg border border-slate-700 p-1.5 text-rose-400 hover:bg-rose-500/10"
+                    className="rounded-lg border border-theme-border p-1.5 text-rose-600 hover:bg-rose-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

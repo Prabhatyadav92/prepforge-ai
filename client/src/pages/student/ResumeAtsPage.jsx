@@ -63,8 +63,8 @@ PrepForge AI - Full-Stack MERN Interview Platform
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">Resume &amp; JD ATS Analyzer</h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <h1 className="text-xl font-bold text-theme-text">Resume &amp; JD ATS Analyzer</h1>
+          <p className="mt-1 text-xs text-theme-muted">
             Benchmark your resume against target placement job descriptions, uncover missing keywords, and get bullet rewrite tips.
           </p>
         </div>
@@ -85,7 +85,7 @@ PrepForge AI - Full-Stack MERN Interview Platform
             />
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-theme-text/80">
                 Paste Resume Text
               </label>
               <textarea
@@ -95,12 +95,12 @@ PrepForge AI - Full-Stack MERN Interview Platform
                 required
                 minLength={40}
                 placeholder="Paste your resume summary, skills, and project bullets..."
-                className="w-full rounded-xl border border-slate-800 bg-navy-900 p-3 text-xs leading-relaxed text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+                className="w-full rounded-xl border border-theme-border bg-theme-softPurple/60 p-3 text-xs leading-relaxed text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-theme-text/80">
                 Target Job Description (Optional)
               </label>
               <textarea
@@ -108,7 +108,7 @@ PrepForge AI - Full-Stack MERN Interview Platform
                 value={jobDescription}
                 onChange={(e) => setJobDescription(e.target.value)}
                 placeholder="Paste a campus placement JD to match exact keywords..."
-                className="w-full rounded-xl border border-slate-800 bg-navy-900 p-3 text-xs leading-relaxed text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+                className="w-full rounded-xl border border-theme-border bg-theme-softPurple/60 p-3 text-xs leading-relaxed text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
               />
             </div>
 
@@ -122,11 +122,11 @@ PrepForge AI - Full-Stack MERN Interview Platform
         <div className="space-y-5 lg:col-span-6">
           {!report ? (
             <Card className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
-              <FileText className="mb-3 h-10 w-10 text-purple-400" />
-              <h2 className="text-sm font-semibold text-white">
+              <FileText className="mb-3 h-10 w-10 text-brand-purple" />
+              <h2 className="text-sm font-semibold text-theme-text">
                 Ready for ATS Evaluation
               </h2>
-              <p className="mt-1 max-w-sm text-xs text-slate-400">
+              <p className="mt-1 max-w-sm text-xs text-theme-muted">
                 Paste your resume and click &ldquo;Analyze ATS Match&rdquo; to inspect keyword coverage, missing skills, and project bullet improvements.
               </p>
             </Card>
@@ -137,14 +137,14 @@ PrepForge AI - Full-Stack MERN Interview Platform
                   <div>
                     <Badge tone="purple">{report.targetRole}</Badge>
                     <div className="mt-2 flex items-baseline gap-2">
-                      <span className="text-4xl font-bold text-white">
+                      <span className="text-4xl font-bold text-theme-text">
                         {report.atsScore}%
                       </span>
-                      <span className="text-xs text-slate-400">ATS Match Score</span>
+                      <span className="text-xs text-theme-muted">ATS Match Score</span>
                     </div>
                   </div>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                <p className="mt-2 text-xs leading-relaxed text-theme-text/80">
                   {report.summary}
                 </p>
 
@@ -152,12 +152,12 @@ PrepForge AI - Full-Stack MERN Interview Platform
                   {(report.sectionChecklist || []).map((sec) => (
                     <div
                       key={sec.section}
-                      className="rounded-lg border border-slate-800 bg-navy-900/70 p-2.5 text-xs"
+                      className="rounded-lg border border-theme-border bg-theme-softPurple/50 p-2.5 text-xs"
                     >
                       <Badge tone={sec.status === 'strong' ? 'success' : 'warning'}>
                         {sec.section}
                       </Badge>
-                      <p className="mt-1.5 text-[11px] text-slate-400">{sec.note}</p>
+                      <p className="mt-1.5 text-[11px] text-theme-muted">{sec.note}</p>
                     </div>
                   ))}
                 </div>
@@ -165,7 +165,7 @@ PrepForge AI - Full-Stack MERN Interview Platform
 
               <Card className="space-y-4">
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                  <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Matched Skills ({report.matchedSkills?.length || 0})
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -176,7 +176,7 @@ PrepForge AI - Full-Stack MERN Interview Platform
                 </div>
 
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                  <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-amber-700">
                     <AlertTriangle className="h-3.5 w-3.5" /> Missing / Recommended Keywords ({report.missingSkills?.length || 0})
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -187,10 +187,10 @@ PrepForge AI - Full-Stack MERN Interview Platform
                 </div>
 
                 <div>
-                  <p className="mb-2 text-xs font-semibold text-white">
+                  <p className="mb-2 text-xs font-semibold text-theme-text">
                     Bullet Point Improvements
                   </p>
-                  <ul className="list-inside list-disc space-y-1.5 text-xs text-slate-300">
+                  <ul className="list-inside list-disc space-y-1.5 text-xs text-theme-text/80">
                     {(report.bulletImprovements || []).map((tip, i) => (
                       <li key={i}>{tip}</li>
                     ))}
@@ -198,8 +198,8 @@ PrepForge AI - Full-Stack MERN Interview Platform
                 </div>
 
                 {report.recommendedTopics?.length > 0 && (
-                  <div className="border-t border-slate-800 pt-3">
-                    <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-blue-300">
+                  <div className="border-t border-theme-border pt-3">
+                    <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-indigo-700">
                       <BookOpen className="h-3.5 w-3.5" /> Close Gaps in PrepForge Modules
                     </p>
                     <div className="space-y-1.5">
@@ -207,10 +207,10 @@ PrepForge AI - Full-Stack MERN Interview Platform
                         <Link
                           key={t.path}
                           to={t.path}
-                          className="flex items-center justify-between rounded-lg border border-slate-800 bg-navy-900/60 px-3 py-2 text-xs text-slate-200 hover:border-purple-500/40"
+                          className="flex items-center justify-between rounded-lg border border-theme-border bg-theme-softPurple/50 px-3 py-2 text-xs text-theme-text hover:border-brand-secondary/40"
                         >
                           <span>{t.title} ({t.subjectName})</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-purple-400" />
+                          <ArrowRight className="h-3.5 w-3.5 text-brand-purple" />
                         </Link>
                       ))}
                     </div>

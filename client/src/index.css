@@ -6,8 +6,9 @@
   html,
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #0b0f19;
-    color: #f8fafc;
+    background-color: #f5f4fc;
+    color: #202039;
+    -webkit-font-smoothing: antialiased;
   }
 
   code,
@@ -16,23 +17,23 @@
   }
 }
 
-/* Subtle dark scrollbar */
+/* Subtle lavender scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #f5f4fc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #d9d5eb;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #b9b2d8;
 }
 
 @media print {
@@ -41,6 +42,6 @@
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #202039 !important;
   }
 }

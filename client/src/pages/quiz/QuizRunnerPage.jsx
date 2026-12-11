@@ -195,11 +195,11 @@ export default function QuizRunnerPage() {
             <Badge tone={isPractice ? 'blue' : 'purple'}>
               {isPractice ? 'Practice Mode' : 'Placement Mock'}
             </Badge>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-theme-muted">
               {answeredCount}/{questions.length} answered
             </span>
           </div>
-          <h1 className="mt-1 truncate text-sm font-semibold text-white">
+          <h1 className="mt-1 truncate text-sm font-semibold text-theme-text">
             {activeAttempt.quiz?.title}
           </h1>
         </div>
@@ -224,9 +224,9 @@ export default function QuizRunnerPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Main Question Area */}
         <Card className="space-y-5 lg:col-span-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-theme-border pb-3">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-semibold text-purple-300">
+              <span className="font-mono text-xs font-semibold text-brand-purple">
                 Question {currentIndex + 1} of {questions.length}
               </span>
               {currentQ.subject?.name && (
@@ -253,8 +253,8 @@ export default function QuizRunnerPage() {
               onClick={handleToggleMark}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                 isMarked
-                  ? 'border-amber-500/50 bg-amber-500/15 text-amber-200'
-                  : 'border-slate-800 bg-navy-900 text-slate-400 hover:text-white'
+                  ? 'border-amber-300 bg-amber-50 text-amber-800'
+                  : 'border-theme-border bg-theme-softPurple/60 text-theme-muted hover:text-theme-text'
               }`}
             >
               <Flag className="h-3.5 w-3.5" />
@@ -262,7 +262,7 @@ export default function QuizRunnerPage() {
             </button>
           </div>
 
-          <p className="text-base font-medium leading-relaxed text-white">
+          <p className="text-base font-medium leading-relaxed text-theme-text">
             {currentQ.prompt}
           </p>
 
@@ -276,16 +276,16 @@ export default function QuizRunnerPage() {
               const isCorrectOpt = currentQ.correctAnswers?.includes(opt.key);
 
               let optClass =
-                'border-slate-800 bg-navy-900/70 text-slate-200 hover:border-slate-700';
+                'border-theme-border bg-theme-softPurple/50 text-theme-text hover:border-theme-border';
 
               if (showFeedback) {
                 if (isCorrectOpt) {
-                  optClass = 'border-emerald-500/60 bg-emerald-500/10 text-emerald-200';
+                  optClass = 'border-emerald-300 bg-emerald-50 text-emerald-800';
                 } else if (isSelected && !currentQ.isCorrect) {
-                  optClass = 'border-rose-500/60 bg-rose-500/10 text-rose-200';
+                  optClass = 'border-rose-300 bg-rose-50 text-rose-800';
                 }
               } else if (isSelected) {
-                optClass = 'border-brand-purple bg-brand-purpleSoft text-white';
+                optClass = 'border-brand-purple bg-theme-lavender text-brand-purple font-medium';
               }
 
               return (
@@ -309,29 +309,29 @@ export default function QuizRunnerPage() {
             <div
               className={`rounded-xl border p-4 text-xs ${
                 currentQ.isCorrect
-                  ? 'border-emerald-500/30 bg-emerald-500/10'
-                  : 'border-rose-500/30 bg-rose-500/10'
+                  ? 'border-emerald-300 bg-emerald-50'
+                  : 'border-rose-300 bg-rose-50'
               }`}
             >
               <div className="flex items-center gap-2 font-semibold">
                 {currentQ.isCorrect ? (
-                  <span className="inline-flex items-center gap-1.5 text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-700">
                     <CheckCircle2 className="h-4 w-4" /> Correct Answer!
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-rose-300">
+                  <span className="inline-flex items-center gap-1.5 text-rose-700">
                     <XCircle className="h-4 w-4" /> Incorrect &mdash; Correct:{' '}
                     {currentQ.correctAnswers?.join(', ')}
                   </span>
                 )}
               </div>
               {currentQ.explanation && (
-                <p className="mt-2 leading-relaxed text-slate-200">
+                <p className="mt-2 leading-relaxed text-theme-text">
                   {currentQ.explanation}
                 </p>
               )}
               {currentQ.commonMistakes?.length > 0 && (
-                <p className="mt-2 flex items-center gap-1.5 text-amber-300">
+                <p className="mt-2 flex items-center gap-1.5 text-amber-700">
                   <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                   Common mistake: {currentQ.commonMistakes[0]}
                 </p>
@@ -340,7 +340,7 @@ export default function QuizRunnerPage() {
           )}
 
           {/* Footer Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-theme-border pt-4">
             <Button
               variant="secondary"
               size="sm"
@@ -387,7 +387,7 @@ export default function QuizRunnerPage() {
 
         {/* Right Question Navigator Palette */}
         <Card className="lg:col-span-4">
-          <h2 className="mb-3 text-sm font-semibold text-white">
+          <h2 className="mb-3 text-sm font-semibold text-theme-text">
             Question Navigator
           </h2>
           <QuestionPalette

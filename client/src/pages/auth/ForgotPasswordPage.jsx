@@ -32,31 +32,31 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/90 bg-navy-850 p-7 shadow-card">
+    <div className="rounded-2xl border border-theme-border bg-white p-7 shadow-card">
       <Link
         to="/login"
-        className="mb-4 inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200"
+        className="mb-4 inline-flex items-center gap-1.5 text-xs text-theme-muted hover:text-theme-text"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to sign in
       </Link>
 
-      <h2 className="text-xl font-bold text-white">Reset your password</h2>
-      <p className="mt-1 text-xs text-slate-400">
+      <h2 className="text-xl font-bold text-theme-text">Reset your password</h2>
+      <p className="mt-1 text-xs text-theme-muted">
         Enter your registered email and we&apos;ll send a reset link.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+        <div className="mt-4 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
           {error}
         </div>
       )}
 
       {message && (
-        <div className="mt-4 space-y-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
+        <div className="mt-4 space-y-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-700">
           <p>{message}</p>
           {devPreview && (
-            <p className="break-all font-mono text-[11px] text-purple-300">
+            <p className="break-all font-mono text-[11px] text-brand-purple">
               Dev preview link:{' '}
               <a href={devPreview} className="underline">
                 {devPreview}

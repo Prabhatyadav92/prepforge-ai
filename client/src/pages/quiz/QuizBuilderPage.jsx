@@ -92,10 +92,10 @@ export default function QuizBuilderPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">
+          <h1 className="text-xl font-bold text-theme-text">
             MCQ Practice & Placement Mock Engine
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-theme-muted">
             Configure topic-wise, subject-wise, or full randomized placement assessments ({meta?.totalMcqs || 0} published MCQs available).
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function QuizBuilderPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Quiz Builder Form */}
         <Card className="lg:col-span-7">
-          <h2 className="mb-4 text-sm font-semibold text-white">
+          <h2 className="mb-4 text-sm font-semibold text-theme-text">
             Configure Assessment
           </h2>
 
@@ -121,7 +121,7 @@ export default function QuizBuilderPage() {
             <form onSubmit={handleStartQuiz} className="space-y-5">
               {/* Mode Selector */}
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-theme-text/80">
                   Assessment Mode
                 </label>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -144,11 +144,11 @@ export default function QuizBuilderPage() {
                       className={`rounded-xl border p-3.5 text-left transition-colors ${
                         mode === item.id
                           ? 'border-brand-purple bg-brand-purpleSoft'
-                          : 'border-slate-800 bg-navy-900/60 hover:border-slate-700'
+                          : 'border-theme-border bg-theme-softPurple/50 hover:border-theme-border'
                       }`}
                     >
-                      <p className="text-xs font-semibold text-white">{item.title}</p>
-                      <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                      <p className="text-xs font-semibold text-theme-text">{item.title}</p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-theme-muted">
                         {item.desc}
                       </p>
                     </button>
@@ -158,7 +158,7 @@ export default function QuizBuilderPage() {
 
               {/* Scope Selector */}
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-theme-text/80">
                   Quiz Scope
                 </label>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -174,8 +174,8 @@ export default function QuizBuilderPage() {
                       onClick={() => setScope(item.id)}
                       className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                         scope === item.id
-                          ? 'border-blue-500/60 bg-brand-blueSoft text-blue-200'
-                          : 'border-slate-800 bg-navy-900/60 text-slate-400 hover:text-white'
+                          ? 'border-indigo-200 bg-brand-blueSoft text-blue-200'
+                          : 'border-theme-border bg-theme-softPurple/50 text-theme-muted hover:text-theme-text'
                       }`}
                     >
                       {item.label}
@@ -214,7 +214,7 @@ export default function QuizBuilderPage() {
               {/* Question Count + Difficulty */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="block text-xs font-medium text-slate-300">
+                  <label className="block text-xs font-medium text-theme-text/80">
                     Question Count
                   </label>
                   <div className="grid grid-cols-4 gap-2">
@@ -226,7 +226,7 @@ export default function QuizBuilderPage() {
                         className={`rounded-lg border py-2 font-mono text-xs font-semibold transition-colors ${
                           questionCount === cnt
                             ? 'border-brand-purple bg-brand-purple text-white'
-                            : 'border-slate-800 bg-navy-900 text-slate-300 hover:border-slate-700'
+                            : 'border-theme-border bg-theme-softPurple/60 text-theme-text/80 hover:border-theme-border'
                         }`}
                       >
                         {cnt}
@@ -244,9 +244,9 @@ export default function QuizBuilderPage() {
                 />
               </div>
 
-              <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-800 bg-navy-900/70 px-4 py-3 text-xs text-slate-400 sm:flex-row sm:items-center">
+              <div className="flex flex-col justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 px-4 py-3 text-xs text-theme-muted sm:flex-row sm:items-center">
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-4 w-4 text-purple-400" />
+                  <Clock className="h-4 w-4 text-brand-purple" />
                   Timed countdown: {Math.max(5, Math.round(questionCount * 1.2))} min (auto-submits on timeout)
                 </span>
                 <Button type="submit" loading={generating}>
@@ -262,10 +262,10 @@ export default function QuizBuilderPage() {
         <Card className="lg:col-span-5">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Trophy className="h-4 w-4 text-amber-400" />
-              <h2 className="text-sm font-semibold text-white">Recent Assessments</h2>
+              <Trophy className="h-4 w-4 text-amber-600" />
+              <h2 className="text-sm font-semibold text-theme-text">Recent Assessments</h2>
             </div>
-            <span className="text-xs text-slate-500">Latest 8</span>
+            <span className="text-xs text-theme-muted">Latest 8</span>
           </div>
 
           {history.length === 0 ? (
@@ -286,7 +286,7 @@ export default function QuizBuilderPage() {
                   <Link
                     key={att._id}
                     to={targetUrl}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-navy-900/50 p-3.5 transition-colors hover:border-purple-500/40"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 p-3.5 transition-colors hover:border-brand-secondary/40"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -297,16 +297,16 @@ export default function QuizBuilderPage() {
                         </Badge>
                         {!isDone && <Badge tone="warning">In Progress</Badge>}
                       </div>
-                      <p className="mt-1.5 truncate text-xs font-semibold text-slate-200">
+                      <p className="mt-1.5 truncate text-xs font-semibold text-theme-text">
                         {att.quiz?.title || 'Quiz Assessment'}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
+                      <p className="mt-0.5 text-[11px] text-theme-muted">
                         {isDone
                           ? `Score: ${att.score}/${att.maxScore} (${att.accuracy}%)`
                           : 'Resume timed session'}
                       </p>
                     </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-theme-muted" />
                   </Link>
                 );
               })}

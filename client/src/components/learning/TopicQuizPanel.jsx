@@ -64,10 +64,10 @@ export default function TopicQuizPanel({ topicId, mcqs = [] }) {
         return (
           <div
             key={q._id}
-            className="rounded-xl border border-slate-800 bg-navy-900/60 p-5"
+            className="rounded-xl border border-theme-border bg-white p-5 shadow-card"
           >
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-purple-300">
+              <span className="text-xs font-semibold text-brand-purple">
                 Quick Check #{idx + 1}
               </span>
               <Badge
@@ -83,7 +83,7 @@ export default function TopicQuizPanel({ topicId, mcqs = [] }) {
               </Badge>
             </div>
 
-            <p className="text-sm font-medium text-slate-100">{q.prompt}</p>
+            <p className="text-sm font-medium text-theme-text">{q.prompt}</p>
 
             {q.codeSnippet && (
               <div className="mt-3">
@@ -95,16 +95,16 @@ export default function TopicQuizPanel({ topicId, mcqs = [] }) {
               {q.options.map((opt) => {
                 const isSelected = chosen.includes(opt.key);
                 const isCorrectOpt = result?.correctAnswers?.includes(opt.key);
-                let borderClass = 'border-slate-800 bg-navy-950/60 hover:border-slate-700';
+                let borderClass = 'border-theme-border bg-theme-softPurple/40 text-theme-text hover:border-brand-secondary/50';
 
                 if (result) {
                   if (isCorrectOpt) {
-                    borderClass = 'border-emerald-500/60 bg-emerald-500/10 text-emerald-200';
+                    borderClass = 'border-emerald-300 bg-emerald-50 text-emerald-800';
                   } else if (isSelected && !result.isCorrect) {
-                    borderClass = 'border-rose-500/60 bg-rose-500/10 text-rose-200';
+                    borderClass = 'border-rose-300 bg-rose-50 text-rose-800';
                   }
                 } else if (isSelected) {
-                  borderClass = 'border-brand-purple bg-brand-purpleSoft text-white';
+                  borderClass = 'border-brand-purple bg-theme-lavender text-brand-purple font-medium';
                 }
 
                 return (
@@ -135,7 +135,7 @@ export default function TopicQuizPanel({ topicId, mcqs = [] }) {
               {result && (
                 <span
                   className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                    result.isCorrect ? 'text-emerald-400' : 'text-rose-400'
+                    result.isCorrect ? 'text-emerald-600' : 'text-rose-600'
                   }`}
                 >
                   {result.isCorrect ? (
@@ -152,8 +152,8 @@ export default function TopicQuizPanel({ topicId, mcqs = [] }) {
             </div>
 
             {result?.explanation && (
-              <div className="mt-3 rounded-lg border border-slate-800 bg-navy-950/70 p-3 text-xs leading-relaxed text-slate-300">
-                <span className="font-semibold text-slate-100">Explanation: </span>
+              <div className="mt-3 rounded-lg border border-theme-border bg-theme-softPurple p-3 text-xs leading-relaxed text-theme-text/85">
+                <span className="font-semibold text-theme-text">Explanation: </span>
                 {result.explanation}
               </div>
             )}

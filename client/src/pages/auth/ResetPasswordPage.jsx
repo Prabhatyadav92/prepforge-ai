@@ -40,14 +40,14 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/90 bg-navy-850 p-7 shadow-card">
-      <h2 className="text-xl font-bold text-white">Choose a new password</h2>
-      <p className="mt-1 text-xs text-slate-400">
+    <div className="rounded-2xl border border-theme-border bg-white p-7 shadow-card">
+      <h2 className="text-xl font-bold text-theme-text">Choose a new password</h2>
+      <p className="mt-1 text-xs text-theme-muted">
         Enter a strong password with at least 6 characters.
       </p>
 
       {error && (
-        <div className="mt-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
+        <div className="mt-4 rounded-lg border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
           {error}
         </div>
       )}
@@ -78,8 +78,8 @@ export default function ResetPasswordPage() {
         </Button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-slate-400">
-        <Link to="/login" className="text-purple-400 hover:text-purple-300">
+      <p className="mt-5 text-center text-xs text-theme-muted">
+        <Link to="/login" className="text-brand-purple hover:text-brand-purple">
           Return to sign in
         </Link>
       </p>

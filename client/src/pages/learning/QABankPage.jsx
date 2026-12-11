@@ -71,15 +71,15 @@ export default function QABankPage() {
         <div>
           <Link
             to="/learn"
-            className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
+            className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted hover:text-theme-text"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Modules
           </Link>
-          <h1 className="text-xl font-bold text-white">
+          <h1 className="text-xl font-bold text-theme-text">
             MERN & CS Fundamentals Interview Q&A Bank
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-theme-muted">
             Browse all {pagination?.total ?? 0} interview questions, model answers, MCQs, and common mistakes.
           </p>
         </div>
@@ -97,7 +97,7 @@ export default function QABankPage() {
             className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
               subject === s.slug
                 ? 'bg-brand-purple text-white'
-                : 'border border-slate-800 bg-navy-850 text-slate-400 hover:text-white'
+                : 'border border-theme-border bg-white text-theme-muted hover:text-theme-text'
             }`}
           >
             {s.name}
@@ -117,8 +117,8 @@ export default function QABankPage() {
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-medium ${
                 type === t
-                  ? 'bg-brand-blueSoft text-blue-200 border border-blue-500/40'
-                  : 'border border-slate-800 bg-navy-850 text-slate-400'
+                  ? 'bg-brand-blueSoft text-blue-200 border border-indigo-200'
+                  : 'border border-theme-border bg-white text-theme-muted'
               }`}
             >
               {t === 'all' ? 'All Types' : t === 'Interview' ? 'Interview Q&As' : 'MCQs'}
@@ -130,7 +130,7 @@ export default function QABankPage() {
               setDifficulty(e.target.value);
               setPage(1);
             }}
-            className="rounded-lg border border-slate-800 bg-navy-850 px-3 py-1.5 text-xs text-slate-200"
+            className="rounded-lg border border-theme-border bg-white px-3 py-1.5 text-xs text-theme-text"
           >
             <option value="All">All Difficulties</option>
             <option value="Easy">Easy</option>
@@ -140,7 +140,7 @@ export default function QABankPage() {
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-theme-muted" />
           <input
             type="search"
             value={search}
@@ -149,7 +149,7 @@ export default function QABankPage() {
               setPage(1);
             }}
             placeholder="Search questions or concepts..."
-            className="w-full rounded-lg border border-slate-800 bg-navy-850 py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+            className="w-full rounded-lg border border-theme-border bg-white py-2 pl-9 pr-3 text-xs text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
           />
         </div>
       </div>
@@ -185,7 +185,7 @@ export default function QABankPage() {
                         {q.difficulty}
                       </Badge>
                     </div>
-                    <h2 className="text-sm font-semibold text-white">{q.prompt}</h2>
+                    <h2 className="text-sm font-semibold text-theme-text">{q.prompt}</h2>
                   </div>
 
                   <button
@@ -193,7 +193,7 @@ export default function QABankPage() {
                     onClick={() =>
                       setExpanded((prev) => ({ ...prev, [q._id]: !prev[q._id] }))
                     }
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-navy-900 px-3 py-1.5 text-xs text-slate-200 hover:border-purple-500/40"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 text-xs text-theme-text hover:border-brand-secondary/40"
                   >
                     {isOpen ? (
                       <>
@@ -208,19 +208,19 @@ export default function QABankPage() {
                 </div>
 
                 {isOpen && (
-                  <div className="mt-4 space-y-3 border-t border-slate-800 pt-3 text-xs">
+                  <div className="mt-4 space-y-3 border-t border-theme-border pt-3 text-xs">
                     {q.type === 'Interview' ? (
                       <>
-                        <p className="leading-relaxed text-slate-200">{q.sampleAnswer}</p>
+                        <p className="leading-relaxed text-theme-text">{q.sampleAnswer}</p>
                         {q.codeSnippet && (
                           <CodeBlock code={q.codeSnippet} language="javascript" title="Code Example" />
                         )}
                         {q.keyPoints?.length > 0 && (
-                          <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
-                            <p className="mb-1 flex items-center gap-1.5 font-semibold text-emerald-300">
+                          <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3">
+                            <p className="mb-1 flex items-center gap-1.5 font-semibold text-emerald-700">
                               <CheckCircle2 className="h-3.5 w-3.5" /> Key Points
                             </p>
-                            <ul className="list-inside list-disc space-y-0.5 text-slate-300">
+                            <ul className="list-inside list-disc space-y-0.5 text-theme-text/80">
                               {q.keyPoints.map((kp, idx) => (
                                 <li key={idx}>{kp}</li>
                               ))}
@@ -236,8 +236,8 @@ export default function QABankPage() {
                               key={opt.key}
                               className={
                                 q.correctAnswers?.includes(opt.key)
-                                  ? 'font-semibold text-emerald-300'
-                                  : 'text-slate-400'
+                                  ? 'font-semibold text-emerald-700'
+                                  : 'text-theme-muted'
                               }
                             >
                               {opt.key}. {opt.text}
@@ -245,8 +245,8 @@ export default function QABankPage() {
                           ))}
                         </div>
                         {q.explanation && (
-                          <p className="text-slate-300">
-                            <span className="font-semibold text-white">Explanation: </span>
+                          <p className="text-theme-text/80">
+                            <span className="font-semibold text-theme-text">Explanation: </span>
                             {q.explanation}
                           </p>
                         )}
@@ -254,7 +254,7 @@ export default function QABankPage() {
                     )}
 
                     {q.commonMistakes?.length > 0 && (
-                      <p className="flex items-center gap-1.5 text-amber-300">
+                      <p className="flex items-center gap-1.5 text-amber-700">
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                         Avoid: {q.commonMistakes[0]}
                       </p>
@@ -266,7 +266,7 @@ export default function QABankPage() {
           })}
 
           {pagination && pagination.totalPages > 1 && (
-            <div className="flex items-center justify-between pt-2 text-xs text-slate-400">
+            <div className="flex items-center justify-between pt-2 text-xs text-theme-muted">
               <span>
                 Page {pagination.page} of {pagination.totalPages} ({pagination.total} total)
               </span>

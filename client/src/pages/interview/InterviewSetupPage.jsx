@@ -72,8 +72,8 @@ export default function InterviewSetupPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-bold text-white">AI Mock Interviewer</h1>
-          <p className="mt-1 text-xs text-slate-400">
+          <h1 className="text-xl font-bold text-theme-text">AI Mock Interviewer</h1>
+          <p className="mt-1 text-xs text-theme-muted">
             Practice adaptive 1-on-1 technical & HR interviews with text or voice-to-text responses and structured evaluation reports.
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function InterviewSetupPage() {
         <Card className="lg:col-span-7">
           <form onSubmit={handleStart} className="space-y-5">
             <div>
-              <label className="mb-2.5 block text-xs font-medium text-slate-300">
+              <label className="mb-2.5 block text-xs font-medium text-theme-text/80">
                 Select Interview Category
               </label>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
@@ -100,11 +100,11 @@ export default function InterviewSetupPage() {
                     className={`rounded-xl border p-3 text-left transition-colors ${
                       category === cat.id
                         ? 'border-brand-purple bg-brand-purpleSoft'
-                        : 'border-slate-800 bg-navy-900/60 hover:border-slate-700'
+                        : 'border-theme-border bg-theme-softPurple/50 hover:border-theme-border'
                     }`}
                   >
-                    <p className="text-xs font-semibold text-white">{cat.id}</p>
-                    <p className="mt-0.5 line-clamp-2 text-[11px] text-slate-400">
+                    <p className="text-xs font-semibold text-theme-text">{cat.id}</p>
+                    <p className="mt-0.5 line-clamp-2 text-[11px] text-theme-muted">
                       {cat.desc}
                     </p>
                   </button>
@@ -114,7 +114,7 @@ export default function InterviewSetupPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-theme-text/80">
                   Difficulty Level
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -126,7 +126,7 @@ export default function InterviewSetupPage() {
                       className={`rounded-lg border py-2 text-xs font-medium transition-colors ${
                         difficulty === diff
                           ? 'border-brand-purple bg-brand-purple text-white'
-                          : 'border-slate-800 bg-navy-900 text-slate-300 hover:border-slate-700'
+                          : 'border-theme-border bg-theme-softPurple/60 text-theme-text/80 hover:border-theme-border'
                       }`}
                     >
                       {diff}
@@ -136,7 +136,7 @@ export default function InterviewSetupPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-300">
+                <label className="block text-xs font-medium text-theme-text/80">
                   Session Duration
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -147,8 +147,8 @@ export default function InterviewSetupPage() {
                       onClick={() => setDurationMinutes(dur.value)}
                       className={`rounded-lg border px-2 py-2 text-xs font-medium transition-colors ${
                         durationMinutes === dur.value
-                          ? 'border-blue-500/60 bg-brand-blueSoft text-blue-200'
-                          : 'border-slate-800 bg-navy-900 text-slate-300 hover:border-slate-700'
+                          ? 'border-indigo-200 bg-brand-blueSoft text-blue-200'
+                          : 'border-theme-border bg-theme-softPurple/60 text-theme-text/80 hover:border-theme-border'
                       }`}
                     >
                       {dur.label}
@@ -158,9 +158,9 @@ export default function InterviewSetupPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-800 bg-navy-900/70 px-4 py-3 text-xs text-slate-400 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 px-4 py-3 text-xs text-theme-muted sm:flex-row sm:items-center">
               <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-purple-400" />
+                <Sparkles className="h-4 w-4 text-brand-purple" />
                 One adaptive question at a time with instant follow-ups
               </span>
               <Button type="submit" loading={starting}>
@@ -175,12 +175,12 @@ export default function InterviewSetupPage() {
         <Card className="lg:col-span-5">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-blue-400" />
-              <h2 className="text-sm font-semibold text-white">
+              <History className="h-4 w-4 text-brand-secondary" />
+              <h2 className="text-sm font-semibold text-theme-text">
                 Past Interview Sessions
               </h2>
             </div>
-            <span className="text-xs text-slate-500">Persisted in MongoDB</span>
+            <span className="text-xs text-theme-muted">Persisted in MongoDB</span>
           </div>
 
           {loadingList && sessions.length === 0 ? (
@@ -206,7 +206,7 @@ export default function InterviewSetupPage() {
                   <Link
                     key={sess._id}
                     to={targetUrl}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-navy-900/50 p-3.5 transition-colors hover:border-purple-500/40"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 p-3.5 transition-colors hover:border-brand-secondary/40"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -224,15 +224,15 @@ export default function InterviewSetupPage() {
                         </Badge>
                         {!isDone && <Badge tone="blue">Active</Badge>}
                       </div>
-                      <p className="mt-1.5 flex items-center gap-2 text-xs text-slate-300">
-                        <Clock className="h-3.5 w-3.5 text-slate-500" />
+                      <p className="mt-1.5 flex items-center gap-2 text-xs text-theme-text/80">
+                        <Clock className="h-3.5 w-3.5 text-theme-muted" />
                         {sess.durationMinutes} min &bull;{' '}
                         {isDone
                           ? `Score: ${sess.evaluationScores?.overallScore ?? 0}/100`
                           : `Turn ${sess.currentTurnIndex}/${sess.maxQuestions}`}
                       </p>
                     </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" />
+                    <ArrowRight className="h-4 w-4 shrink-0 text-theme-muted" />
                   </Link>
                 );
               })}

@@ -14,9 +14,9 @@ export default function Button({
   const variants = {
     primary: 'bg-brand-purple hover:bg-brand-purpleHover text-white shadow-sm',
     secondary:
-      'bg-navy-800 hover:bg-navy-700 text-slate-100 border border-slate-700/80',
-    ghost: 'bg-transparent hover:bg-slate-800/70 text-slate-300 hover:text-white',
-    danger: 'bg-rose-600 hover:bg-rose-700 text-white',
+      'bg-white hover:bg-theme-softPurple text-theme-text border border-theme-border shadow-xs',
+    ghost: 'bg-transparent hover:bg-theme-lavender/70 text-theme-muted hover:text-theme-text',
+    danger: 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm',
   };
 
   const sizes = {

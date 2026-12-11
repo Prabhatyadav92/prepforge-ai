@@ -72,8 +72,8 @@ export default function DashboardLayout() {
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
               isActive
-                ? 'bg-brand-purpleSoft text-purple-300 ring-1 ring-purple-500/25'
-                : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
+                ? 'bg-theme-lavender text-brand-purple font-semibold'
+                : 'text-theme-muted hover:bg-theme-softPurple hover:text-theme-text'
             }`
           }
           title={collapsed && !isMobile ? label : undefined}
@@ -86,7 +86,7 @@ export default function DashboardLayout() {
       {user?.role === 'admin' && (
         <div className="pt-4">
           {(!collapsed || isMobile) && (
-            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-theme-muted">
               Administration
             </p>
           )}
@@ -96,8 +96,8 @@ export default function DashboardLayout() {
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-brand-blueSoft text-blue-300 ring-1 ring-blue-500/25'
-                  : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
+                  ? 'bg-theme-lavender text-brand-purple font-semibold'
+                  : 'text-theme-muted hover:bg-theme-softPurple hover:text-theme-text'
               }`
             }
           >
@@ -110,28 +110,28 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-navy-900 text-slate-100">
+    <div className="flex min-h-screen bg-theme-bg text-theme-text">
       {/* Desktop Sidebar */}
       <aside
-        className={`no-print hidden flex-col border-r border-slate-800/80 bg-navy-950 transition-all duration-200 lg:flex ${
+        className={`no-print hidden flex-col border-r border-theme-border bg-theme-sidebar transition-all duration-200 lg:flex ${
           collapsed ? 'w-[72px]' : 'w-64'
         }`}
       >
-        <div className="flex h-16 items-center justify-between border-b border-slate-800/80 px-4">
+        <div className="flex h-16 items-center justify-between border-b border-theme-border px-4">
           <NavLink to="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-purple/20 text-purple-400 ring-1 ring-purple-500/30">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-gradient text-white shadow-sm">
               <Terminal className="h-4 w-4" />
             </div>
             {!collapsed && (
-              <span className="truncate text-base font-semibold tracking-tight text-white">
-                PrepForge <span className="text-purple-400">AI</span>
+              <span className="truncate text-base font-semibold tracking-tight text-theme-text">
+                PrepForge <span className="text-brand-purple">AI</span>
               </span>
             )}
           </NavLink>
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+            className="rounded-md p-1.5 text-theme-muted hover:bg-theme-softPurple hover:text-theme-text"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {collapsed ? (
@@ -144,11 +144,11 @@ export default function DashboardLayout() {
 
         {renderNavLinks(false)}
 
-        <div className="border-t border-slate-800/80 p-3">
+        <div className="border-t border-theme-border p-3">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-300"
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-theme-muted transition-colors hover:bg-rose-50 hover:text-rose-600"
             title={collapsed ? 'Sign out' : undefined}
           >
             <LogOut className="h-4 w-4 shrink-0" />
@@ -161,33 +161,33 @@ export default function DashboardLayout() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-theme-text/30 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 flex-col border-r border-slate-800 bg-navy-950">
-            <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
+          <aside className="relative z-10 flex w-72 flex-col border-r border-theme-border bg-theme-sidebar">
+            <div className="flex h-16 items-center justify-between border-b border-theme-border px-4">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-purple/20 text-purple-400">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-gradient text-white">
                   <Terminal className="h-4 w-4" />
                 </div>
-                <span className="text-base font-semibold text-white">
-                  PrepForge <span className="text-purple-400">AI</span>
+                <span className="text-base font-semibold text-theme-text">
+                  PrepForge <span className="text-brand-purple">AI</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800"
+                className="rounded-md p-1.5 text-theme-muted hover:bg-theme-softPurple"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
             {renderNavLinks(true)}
-            <div className="border-t border-slate-800 p-3">
+            <div className="border-t border-theme-border p-3">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-theme-muted hover:bg-rose-50 hover:text-rose-600"
               >
                 <LogOut className="h-4 w-4" />
                 <span>Sign out</span>
@@ -200,35 +200,35 @@ export default function DashboardLayout() {
       {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Navbar */}
-        <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-800/80 bg-navy-900/90 px-4 backdrop-blur-md sm:px-6">
+        <header className="no-print sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-theme-border bg-white/85 px-4 backdrop-blur-md sm:px-6">
           <div className="flex flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+              className="rounded-lg p-2 text-theme-muted hover:bg-theme-softPurple hover:text-theme-text lg:hidden"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             <form onSubmit={handleSearchSubmit} className="relative hidden max-w-md flex-1 sm:block">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-theme-muted" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search MERN topics, DBMS, or coding problems..."
-                className="w-full rounded-lg border border-slate-800 bg-navy-950/80 py-2 pl-9 pr-4 text-xs text-slate-200 placeholder-slate-500 focus:border-brand-purple focus:outline-none focus:ring-1 focus:ring-brand-purple/40"
+                className="w-full rounded-lg border border-theme-border bg-theme-bg/80 py-2 pl-9 pr-4 text-xs text-theme-text placeholder-theme-muted focus:border-brand-purple focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-purple/20"
               />
             </form>
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
             <div
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300"
+              className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700"
               title="Current learning streak"
             >
-              <Flame className="h-3.5 w-3.5 text-amber-400" />
+              <Flame className="h-3.5 w-3.5 text-amber-500" />
               <span>{streak}d streak</span>
             </div>
 
@@ -240,20 +240,20 @@ export default function DashboardLayout() {
                   setNotifOpen((o) => !o);
                   setProfileMenuOpen(false);
                 }}
-                className="relative rounded-lg border border-slate-800 bg-navy-850 p-2 text-slate-400 hover:text-slate-100"
+                className="relative rounded-lg border border-theme-border bg-white p-2 text-theme-muted hover:bg-theme-softPurple hover:text-theme-text"
                 aria-label="Notifications"
               >
                 <Bell className="h-4 w-4" />
-                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-purple-400" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand-purple" />
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-slate-800 bg-navy-850 p-3 shadow-xl">
-                  <p className="text-xs font-semibold text-slate-200">Notifications</p>
-                  <div className="mt-2 space-y-2 text-xs text-slate-400">
-                    <div className="rounded-lg bg-navy-900/70 p-2.5">
-                      <p className="font-medium text-slate-200">Daily Prep Goal Active</p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
+                <div className="absolute right-0 mt-2 w-72 rounded-xl border border-theme-border bg-white p-3 shadow-soft">
+                  <p className="text-xs font-semibold text-theme-text">Notifications</p>
+                  <div className="mt-2 space-y-2 text-xs text-theme-muted">
+                    <div className="rounded-lg bg-theme-softPurple p-2.5">
+                      <p className="font-medium text-theme-text">Daily Prep Goal Active</p>
+                      <p className="mt-0.5 text-[11px] text-theme-muted">
                         Complete today&apos;s targets to extend your {streak}-day streak.
                       </p>
                     </div>
@@ -270,37 +270,37 @@ export default function DashboardLayout() {
                   setProfileMenuOpen((o) => !o);
                   setNotifOpen(false);
                 }}
-                className="flex items-center gap-2 rounded-lg border border-slate-800 bg-navy-850 px-2.5 py-1.5 text-left hover:border-slate-700"
+                className="flex items-center gap-2 rounded-lg border border-theme-border bg-white px-2.5 py-1.5 text-left hover:bg-theme-softPurple"
               >
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-purpleSoft text-xs font-semibold text-purple-300">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-theme-lavender text-xs font-semibold text-brand-purple">
                   {user?.fullName?.charAt(0)?.toUpperCase() || 'U'}
                 </div>
                 <div className="hidden sm:block">
-                  <p className="max-w-[120px] truncate text-xs font-medium text-slate-200">
+                  <p className="max-w-[120px] truncate text-xs font-medium text-theme-text">
                     {user?.fullName}
                   </p>
-                  <p className="text-[10px] text-slate-400 capitalize">{user?.role}</p>
+                  <p className="text-[10px] text-theme-muted capitalize">{user?.role}</p>
                 </div>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-500" />
+                <ChevronDown className="h-3.5 w-3.5 text-theme-muted" />
               </button>
 
               {profileMenuOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-xl border border-slate-800 bg-navy-850 p-1.5 shadow-xl">
+                <div className="absolute right-0 mt-2 w-48 rounded-xl border border-theme-border bg-white p-1.5 shadow-soft">
                   <button
                     type="button"
                     onClick={() => {
                       setProfileMenuOpen(false);
                       navigate('/profile');
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-slate-300 hover:bg-slate-800"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-theme-text hover:bg-theme-softPurple"
                   >
-                    <User className="h-3.5 w-3.5" />
-                    Profile & Settings
+                    <User className="h-3.5 w-3.5 text-theme-muted" />
+                    Profile &amp; Settings
                   </button>
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-rose-400 hover:bg-rose-500/10"
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs text-rose-600 hover:bg-rose-50"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                     Sign out

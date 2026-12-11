@@ -79,7 +79,7 @@ export default function InterviewReportPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/interviews"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-theme-muted hover:text-theme-text"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to AI Mock Interviewer
@@ -103,23 +103,23 @@ export default function InterviewReportPage() {
       <Card className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-purple-300">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-brand-purple">
               <Award className="h-4 w-4" />
               End-of-Interview Evaluation Report
             </div>
             <div className="mt-3 flex items-baseline gap-2">
-              <span className="text-4xl font-bold text-white">
+              <span className="text-4xl font-bold text-theme-text">
                 {scores.overallScore ?? 0}
               </span>
-              <span className="text-sm text-slate-400">/ 100 overall</span>
+              <span className="text-sm text-theme-muted">/ 100 overall</span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-300">
+            <p className="mt-3 text-xs leading-relaxed text-theme-text/80">
               {report.summary}
             </p>
           </div>
         </div>
 
-        <div className="space-y-4 border-t border-slate-800 pt-4 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+        <div className="space-y-4 border-t border-theme-border pt-4 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
           <ScoreBar
             label="Technical Accuracy"
             score={scores.technicalAccuracy}
@@ -141,15 +141,15 @@ export default function InterviewReportPage() {
       {/* Strong Areas & Areas of Improvement */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Card>
-          <div className="mb-3 flex items-center gap-2 text-emerald-300">
+          <div className="mb-3 flex items-center gap-2 text-emerald-700">
             <CheckCircle2 className="h-4 w-4" />
-            <h2 className="text-sm font-semibold text-white">Strong Areas</h2>
+            <h2 className="text-sm font-semibold text-theme-text">Strong Areas</h2>
           </div>
-          <ul className="space-y-2 text-xs text-slate-300">
+          <ul className="space-y-2 text-xs text-theme-text/80">
             {(report.strongAreas || []).map((item, i) => (
               <li
                 key={i}
-                className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2"
+                className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2"
               >
                 {item}
               </li>
@@ -158,15 +158,15 @@ export default function InterviewReportPage() {
         </Card>
 
         <Card>
-          <div className="mb-3 flex items-center gap-2 text-amber-300">
+          <div className="mb-3 flex items-center gap-2 text-amber-700">
             <AlertTriangle className="h-4 w-4" />
-            <h2 className="text-sm font-semibold text-white">Areas of Improvement</h2>
+            <h2 className="text-sm font-semibold text-theme-text">Areas of Improvement</h2>
           </div>
-          <ul className="space-y-2 text-xs text-slate-300">
+          <ul className="space-y-2 text-xs text-theme-text/80">
             {(report.areasOfImprovement || []).map((item, i) => (
               <li
                 key={i}
-                className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2"
+                className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2"
               >
                 {item}
               </li>
@@ -179,8 +179,8 @@ export default function InterviewReportPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7">
           <div className="mb-4 flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-blue-400" />
-            <h2 className="text-sm font-semibold text-white">
+            <BookOpen className="h-4 w-4 text-brand-secondary" />
+            <h2 className="text-sm font-semibold text-theme-text">
               Suggested Revision Topics
             </h2>
           </div>
@@ -193,13 +193,13 @@ export default function InterviewReportPage() {
                     ? `/learn/${topic.subjectSlug}/${topic.topicSlug}`
                     : '/learn'
                 }
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-navy-900/60 p-3.5 transition-colors hover:border-purple-500/40"
+                className="flex items-center justify-between gap-3 rounded-xl border border-theme-border bg-theme-softPurple/50 p-3.5 transition-colors hover:border-brand-secondary/40"
               >
                 <div>
-                  <p className="text-xs font-semibold text-white">{topic.title}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-400">{topic.reason}</p>
+                  <p className="text-xs font-semibold text-theme-text">{topic.title}</p>
+                  <p className="mt-0.5 text-[11px] text-theme-muted">{topic.reason}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-purple-400" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-brand-purple" />
               </Link>
             ))}
           </div>
@@ -208,11 +208,11 @@ export default function InterviewReportPage() {
         <Card className="flex flex-col justify-between lg:col-span-5">
           <div>
             <Badge tone="purple">Recommended Next Step</Badge>
-            <h2 className="mt-3 text-base font-bold text-white">
+            <h2 className="mt-3 text-base font-bold text-theme-text">
               {report.recommendedNextInterview?.category || 'Full-Stack MERN'} &bull;{' '}
               {report.recommendedNextInterview?.difficulty || 'Medium'}
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
+            <p className="mt-2 text-xs leading-relaxed text-theme-muted">
               {report.recommendedNextInterview?.reason}
             </p>
           </div>
@@ -231,17 +231,17 @@ export default function InterviewReportPage() {
 
       {/* Turn-by-Turn Evaluation Breakdown */}
       <Card>
-        <h2 className="mb-4 text-sm font-semibold text-white">
+        <h2 className="mb-4 text-sm font-semibold text-theme-text">
           Turn-by-Turn Answer Evaluations ({responses.length})
         </h2>
         <div className="space-y-4">
           {responses.map((resp, idx) => (
             <div
               key={resp._id}
-              className="rounded-xl border border-slate-800 bg-navy-900/50 p-5 text-xs"
+              className="rounded-xl border border-theme-border bg-theme-softPurple/50 p-5 text-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono font-semibold text-purple-300">
+                <span className="font-mono font-semibold text-brand-purple">
                   Turn #{idx + 1}
                 </span>
                 <div className="flex flex-wrap gap-2">
@@ -257,16 +257,16 @@ export default function InterviewReportPage() {
                 </div>
               </div>
 
-              <p className="mt-2 text-sm font-semibold text-white">
+              <p className="mt-2 text-sm font-semibold text-theme-text">
                 {resp.questionText}
               </p>
-              <div className="mt-2 rounded-lg border border-slate-800 bg-navy-950/70 p-3 text-slate-300">
-                <span className="font-semibold text-slate-200">Your Response: </span>
+              <div className="mt-2 rounded-lg border border-theme-border bg-white p-3 text-theme-text/80">
+                <span className="font-semibold text-theme-text">Your Response: </span>
                 {resp.candidateAnswer}
               </div>
 
               {resp.aiEvaluation?.idealAnswerOutline && (
-                <p className="mt-3 leading-relaxed text-emerald-300">
+                <p className="mt-3 leading-relaxed text-emerald-700">
                   <span className="font-semibold">Ideal Answer Outline: </span>
                   {resp.aiEvaluation.idealAnswerOutline}
                 </p>

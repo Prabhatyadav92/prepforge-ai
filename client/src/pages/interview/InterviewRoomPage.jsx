@@ -175,17 +175,17 @@ export default function InterviewRoomPage() {
       {/* Top Room Header */}
       <Card padding="p-4" className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-purpleSoft text-purple-300">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-purpleSoft text-brand-purple">
             <Bot className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-sm font-semibold text-white">
+              <h1 className="text-sm font-semibold text-theme-text">
                 {activeSession.category} Mock Interview
               </h1>
               <Badge tone="purple">{activeSession.difficulty}</Badge>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-theme-muted">
               Question {Math.min(activeSession.currentTurnIndex + 1, activeSession.maxQuestions)} of{' '}
               {activeSession.maxQuestions}
             </p>
@@ -197,8 +197,8 @@ export default function InterviewRoomPage() {
             <Wifi className="h-3 w-3" />
             {socketConnected ? 'Live' : 'REST'}
           </Badge>
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-navy-900 px-3 py-1.5 font-mono text-xs text-slate-200">
-            <Clock className="h-3.5 w-3.5 text-purple-400" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-theme-border bg-theme-softPurple/60 px-3 py-1.5 font-mono text-xs text-theme-text">
+            <Clock className="h-3.5 w-3.5 text-brand-purple" />
             {formattedTimer} / {activeSession.durationMinutes}:00
           </span>
           <Button
@@ -225,7 +225,7 @@ export default function InterviewRoomPage() {
                   className={`flex gap-3 ${isAI ? 'justify-start' : 'justify-end'}`}
                 >
                   {isAI && (
-                    <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-purpleSoft text-purple-300">
+                    <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-purpleSoft text-brand-purple">
                       <Bot className="h-4 w-4" />
                     </div>
                   )}
@@ -233,14 +233,14 @@ export default function InterviewRoomPage() {
                   <div
                     className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                       isAI
-                        ? 'border border-slate-800 bg-navy-900 text-slate-100'
-                        : 'bg-brand-purple/25 text-slate-100 ring-1 ring-purple-500/35'
+                        ? 'border border-theme-border bg-theme-softPurple/60 text-theme-text'
+                        : 'bg-brand-purple/25 text-theme-text ring-1 ring-purple-500/35'
                     }`}
                   >
-                    <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-theme-muted">
                       <span>{isAI ? 'AI Interviewer' : 'You'}</span>
                       {!isAI && msg.inputMode === 'voice' && (
-                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[9px] text-purple-300">
+                        <span className="rounded bg-theme-lavender px-1.5 py-0.5 text-[9px] text-brand-purple">
                           Voice
                         </span>
                       )}
@@ -249,7 +249,7 @@ export default function InterviewRoomPage() {
                   </div>
 
                   {!isAI && (
-                    <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-slate-300">
+                    <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-theme-lavender text-theme-text/80">
                       <User className="h-4 w-4" />
                     </div>
                   )}
@@ -258,11 +258,11 @@ export default function InterviewRoomPage() {
             })}
 
             {responding && (
-              <div className="flex items-center gap-3 text-xs text-slate-400">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-purpleSoft text-purple-300">
+              <div className="flex items-center gap-3 text-xs text-theme-muted">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-purpleSoft text-brand-purple">
                   <Bot className="h-4 w-4 animate-pulse" />
                 </div>
-                <span className="rounded-xl border border-slate-800 bg-navy-900 px-4 py-2.5">
+                <span className="rounded-xl border border-theme-border bg-theme-softPurple/60 px-4 py-2.5">
                   Evaluating your response & preparing adaptive follow-up...
                 </span>
               </div>
@@ -273,7 +273,7 @@ export default function InterviewRoomPage() {
           {/* Composer */}
           <form
             onSubmit={handleSend}
-            className="border-t border-slate-800 bg-navy-950/70 p-4"
+            className="border-t border-theme-border bg-white p-4"
           >
             <textarea
               rows={3}
@@ -286,7 +286,7 @@ export default function InterviewRoomPage() {
               }}
               placeholder="Explain your reasoning clearly (include trade-offs and real examples)... Press Ctrl/Cmd + Enter to send"
               disabled={responding || ending}
-              className="w-full resize-none rounded-xl border border-slate-800 bg-navy-900 p-3 text-sm text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+              className="w-full resize-none rounded-xl border border-theme-border bg-theme-softPurple/60 p-3 text-sm text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
             />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
               <VoiceInputButton
@@ -309,35 +309,35 @@ export default function InterviewRoomPage() {
         {/* Live Turn Coach Panel */}
         <Card className="space-y-4 lg:col-span-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-purple-400" />
-            <h2 className="text-sm font-semibold text-white">Live AI Evaluation</h2>
+            <Sparkles className="h-4 w-4 text-brand-purple" />
+            <h2 className="text-sm font-semibold text-theme-text">Live AI Evaluation</h2>
           </div>
 
           {lastEvaluation ? (
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-lg border border-slate-800 bg-navy-900 p-2.5 text-center">
-                  <p className="text-[10px] text-slate-400">Technical</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-white">
+                <div className="rounded-lg border border-theme-border bg-theme-softPurple/60 p-2.5 text-center">
+                  <p className="text-[10px] text-theme-muted">Technical</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-theme-text">
                     {lastEvaluation.technicalScore}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-navy-900 p-2.5 text-center">
-                  <p className="text-[10px] text-slate-400">Concept</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-white">
+                <div className="rounded-lg border border-theme-border bg-theme-softPurple/60 p-2.5 text-center">
+                  <p className="text-[10px] text-theme-muted">Concept</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-theme-text">
                     {lastEvaluation.conceptualScore}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-navy-900 p-2.5 text-center">
-                  <p className="text-[10px] text-slate-400">Clarity</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-white">
+                <div className="rounded-lg border border-theme-border bg-theme-softPurple/60 p-2.5 text-center">
+                  <p className="text-[10px] text-theme-muted">Clarity</p>
+                  <p className="mt-0.5 font-mono text-sm font-bold text-theme-text">
                     {lastEvaluation.communicationScore}
                   </p>
                 </div>
               </div>
 
               {lastEvaluation.followUpReason && (
-                <div className="rounded-lg border border-purple-500/20 bg-brand-purpleSoft p-3 text-purple-200">
+                <div className="rounded-lg border border-brand-secondary/40 bg-brand-purpleSoft p-3 text-brand-purple">
                   <span className="font-semibold">Adaptation: </span>
                   {lastEvaluation.followUpReason}
                 </div>
@@ -345,8 +345,8 @@ export default function InterviewRoomPage() {
 
               {lastEvaluation.strengths?.length > 0 && (
                 <div>
-                  <p className="font-semibold text-emerald-300">Strengths</p>
-                  <ul className="mt-1 list-inside list-disc space-y-1 text-slate-300">
+                  <p className="font-semibold text-emerald-700">Strengths</p>
+                  <ul className="mt-1 list-inside list-disc space-y-1 text-theme-text/80">
                     {lastEvaluation.strengths.map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
@@ -356,8 +356,8 @@ export default function InterviewRoomPage() {
 
               {lastEvaluation.gaps?.length > 0 && (
                 <div>
-                  <p className="font-semibold text-amber-300">Gaps to Address</p>
-                  <ul className="mt-1 list-inside list-disc space-y-1 text-slate-300">
+                  <p className="font-semibold text-amber-700">Gaps to Address</p>
+                  <ul className="mt-1 list-inside list-disc space-y-1 text-theme-text/80">
                     {lastEvaluation.gaps.map((g, i) => (
                       <li key={i}>{g}</li>
                     ))}
@@ -366,7 +366,7 @@ export default function InterviewRoomPage() {
               )}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-slate-800 bg-navy-900/40 p-4 text-xs leading-relaxed text-slate-400">
+            <div className="rounded-xl border border-dashed border-theme-border bg-theme-softPurple/50 p-4 text-xs leading-relaxed text-theme-muted">
               Submit your first answer to see per-turn technical accuracy, conceptual depth, and communication feedback.
             </div>
           )}

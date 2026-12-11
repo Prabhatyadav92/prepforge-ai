@@ -90,8 +90,8 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Profile & Account Settings</h1>
-        <p className="mt-1 text-xs text-slate-400">
+        <h1 className="text-xl font-bold text-theme-text">Profile & Account Settings</h1>
+        <p className="mt-1 text-xs text-theme-muted">
           Manage your placement profile, target role, skills, and security credentials.
         </p>
       </div>
@@ -100,11 +100,11 @@ export default function ProfilePage() {
         {/* Account Summary */}
         <Card className="lg:col-span-4">
           <div className="flex flex-col items-center text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-purpleSoft text-2xl font-bold text-purple-300 ring-1 ring-purple-500/30">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-purpleSoft text-2xl font-bold text-brand-purple ring-1 ring-purple-500/30">
               {user?.fullName?.charAt(0)?.toUpperCase() || 'U'}
             </div>
-            <h2 className="mt-3 text-base font-semibold text-white">{user?.fullName}</h2>
-            <p className="text-xs text-slate-400">{user?.email}</p>
+            <h2 className="mt-3 text-base font-semibold text-theme-text">{user?.fullName}</h2>
+            <p className="text-xs text-theme-muted">{user?.email}</p>
 
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <Badge tone="purple" className="capitalize">
@@ -115,23 +115,23 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <div className="mt-6 space-y-3 border-t border-slate-800 pt-5 text-xs">
-            <div className="flex items-center justify-between text-slate-400">
+          <div className="mt-6 space-y-3 border-t border-theme-border pt-5 text-xs">
+            <div className="flex items-center justify-between text-theme-muted">
               <span className="flex items-center gap-1.5">
                 <GraduationCap className="h-3.5 w-3.5" />
                 College
               </span>
-              <span className="max-w-[170px] truncate font-medium text-slate-200">
+              <span className="max-w-[170px] truncate font-medium text-theme-text">
                 {user?.collegeName || 'Not set'}
               </span>
             </div>
-            <div className="flex items-center justify-between text-slate-400">
+            <div className="flex items-center justify-between text-theme-muted">
               <span>Graduation Year</span>
-              <span className="font-mono text-slate-200">{user?.graduationYear}</span>
+              <span className="font-mono text-theme-text">{user?.graduationYear}</span>
             </div>
-            <div className="flex items-center justify-between text-slate-400">
+            <div className="flex items-center justify-between text-theme-muted">
               <span>Target Role</span>
-              <span className="font-medium text-purple-300">{user?.targetRole}</span>
+              <span className="font-medium text-brand-purple">{user?.targetRole}</span>
             </div>
           </div>
         </Card>
@@ -140,8 +140,8 @@ export default function ProfilePage() {
         <div className="space-y-6 lg:col-span-8">
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <User className="h-4 w-4 text-purple-400" />
-              <h2 className="text-sm font-semibold text-white">Personal & Placement Details</h2>
+              <User className="h-4 w-4 text-brand-purple" />
+              <h2 className="text-sm font-semibold text-theme-text">Personal & Placement Details</h2>
             </div>
 
             <form onSubmit={handleProfileSave} className="space-y-4">
@@ -188,7 +188,7 @@ export default function ProfilePage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="bio" className="block text-xs font-medium text-slate-300">
+                <label htmlFor="bio" className="block text-xs font-medium text-theme-text/80">
                   Short Bio
                 </label>
                 <textarea
@@ -198,12 +198,12 @@ export default function ProfilePage() {
                   value={form.bio}
                   onChange={(e) => setForm({ ...form, bio: e.target.value })}
                   placeholder="Share your stack focus or upcoming placement goals..."
-                  className="w-full rounded-lg border border-slate-700/80 bg-navy-900/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none focus:ring-2 focus:ring-brand-purple/25"
+                  className="w-full rounded-lg border border-theme-border bg-theme-softPurple/50 px-3.5 py-2.5 text-sm text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none focus:ring-2 focus:ring-brand-purple/25"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-300">Skills</label>
+                <label className="block text-xs font-medium text-theme-text/80">Skills</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -216,7 +216,7 @@ export default function ProfilePage() {
                       }
                     }}
                     placeholder="Add a skill (e.g. React, MongoDB, Docker)"
-                    className="flex-1 rounded-lg border border-slate-700/80 bg-navy-900/90 px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:border-brand-purple focus:outline-none"
+                    className="flex-1 rounded-lg border border-theme-border bg-theme-softPurple/50 px-3.5 py-2 text-sm text-theme-text placeholder-slate-500 focus:border-brand-purple focus:outline-none"
                   />
                   <Button type="button" variant="secondary" onClick={handleAddSkill}>
                     <Plus className="h-4 w-4" />
@@ -228,13 +228,13 @@ export default function ProfilePage() {
                     {form.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-navy-900 px-3 py-1 text-xs text-slate-200"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-theme-border bg-theme-softPurple/60 px-3 py-1 text-xs text-theme-text"
                       >
                         {skill}
                         <button
                           type="button"
                           onClick={() => handleRemoveSkill(skill)}
-                          className="text-slate-400 hover:text-rose-400"
+                          className="text-theme-muted hover:text-rose-600"
                           aria-label={`Remove ${skill}`}
                         >
                           <X className="h-3 w-3" />
@@ -255,8 +255,8 @@ export default function ProfilePage() {
 
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-blue-400" />
-              <h2 className="text-sm font-semibold text-white">Change Password</h2>
+              <KeyRound className="h-4 w-4 text-brand-secondary" />
+              <h2 className="text-sm font-semibold text-theme-text">Change Password</h2>
             </div>
 
             <form onSubmit={handlePasswordChange} className="grid grid-cols-1 gap-4 sm:grid-cols-3">
