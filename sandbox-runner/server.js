@@ -7,7 +7,7 @@ import { promisify } from 'util';
 
 const execFileAsync = promisify(execFile);
 
-const PORT = Number(process.env.SANDBOX_PORT) || 5002;
+const PORT = Number(process.env.PORT || process.env.SANDBOX_PORT) || 5002;
 const HOST = process.env.SANDBOX_HOST || '127.0.0.1';
 const USE_DOCKER = process.env.SANDBOX_USE_DOCKER === 'true';
 const MAX_OUTPUT_BYTES = 256 * 1024;
